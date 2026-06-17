@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shekhar Phad — .NET & WPF Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;
+  --bg2:#080d1a;
+  --surface:rgba(255,255,255,0.03);
+  --surface-hover:rgba(255,255,255,0.06);
+  --glass:rgba(255,255,255,0.04);
+  --glass-border:rgba(255,255,255,0.08);
+  --p:#7C6FFF;
+  --p2:#A78BFF;
+  --t:#00E5CC;
+  --t2:#00FFE0;
+  --pink:#FF6B9D;
+  --text:#EEF0FF;
+  --muted:#6B7A99;
+  --muted2:#9BA3BC;
+  --fh:'Space Grotesk',sans-serif;
+  --fb:'Inter',sans-serif;
+  --fm:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden;line-height:1.7}
+
+/* ── CANVAS BG ── */
+#canvas-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── GLOBAL NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 6%;
+  background:rgba(5,8,15,0.7);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(124,111,255,0.1);
+  transition:all 0.3s;
+}
+nav.scrolled{background:rgba(5,8,15,0.92);border-bottom-color:rgba(124,111,255,0.2)}
+.nav-logo{
+  font-family:var(--fm);font-size:14px;color:var(--p2);
+  text-decoration:none;letter-spacing:0.05em;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--t);
+  animation:pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(0,229,204,0.5)}50%{box-shadow:0 0 0 6px rgba(0,229,204,0)}}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:13px;text-decoration:none;
+  letter-spacing:0.03em;transition:color 0.2s;position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:linear-gradient(90deg,var(--p),var(--t));
+  transition:width 0.3s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  padding:8px 20px;border-radius:6px;font-size:13px;font-weight:500;
+  background:linear-gradient(135deg,var(--p),var(--p2));
+  color:#fff;text-decoration:none;transition:opacity 0.2s;
+}
+.nav-cta:hover{opacity:0.85}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;padding:0 6%;padding-top:90px;
+  position:relative;z-index:10;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--fm);font-size:12px;color:var(--t);
+  background:rgba(0,229,204,0.06);border:1px solid rgba(0,229,204,0.2);
+  padding:6px 14px;border-radius:100px;margin-bottom:2rem;width:fit-content;
+  letter-spacing:0.06em;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--t);animation:pulse-dot 1.5s infinite}
+h1{
+  font-family:var(--fh);
+  font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:700;line-height:1.05;
+  letter-spacing:-0.03em;margin-bottom:1.5rem;
+}
+.h1-line1{display:block;color:var(--text)}
+.h1-name{
+  display:block;
+  background:linear-gradient(135deg,#7C6FFF 0%,#A78BFF 40%,#00E5CC 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  padding-bottom:4px;
+}
+.hero-term{
+  font-family:var(--fm);font-size:16px;color:var(--t);
+  margin-bottom:1.8rem;min-height:28px;
+  display:flex;align-items:center;gap:8px;
+}
+.term-prefix{color:var(--muted)}
+.cursor{display:inline-block;width:2px;height:18px;background:var(--t);animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{
+  color:var(--muted2);font-size:17px;line-height:1.85;
+  max-width:580px;margin-bottom:2.5rem;font-weight:300;
+}
+.hero-desc strong{color:var(--text);font-weight:500}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:4rem}
+.btn-glow{
+  padding:14px 32px;border-radius:8px;font-size:14px;font-weight:600;
+  font-family:var(--fb);text-decoration:none;cursor:pointer;border:none;
+  background:linear-gradient(135deg,var(--p),var(--p2));
+  color:#fff;position:relative;overflow:hidden;transition:transform 0.2s;
+  letter-spacing:0.02em;
+}
+.btn-glow::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--p2),var(--t));
+  opacity:0;transition:opacity 0.3s;
+}
+.btn-glow:hover{transform:translateY(-2px)}
+.btn-glow:hover::before{opacity:1}
+.btn-glow span{position:relative;z-index:1}
+.btn-ghost{
+  padding:13px 32px;border-radius:8px;font-size:14px;font-weight:500;
+  font-family:var(--fb);text-decoration:none;cursor:pointer;
+  border:1px solid rgba(124,111,255,0.3);
+  color:var(--text);background:transparent;
+  transition:border-color 0.2s,background 0.2s,transform 0.2s;
+  letter-spacing:0.02em;
+}
+.btn-ghost:hover{border-color:var(--p);background:rgba(124,111,255,0.08);transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:0;border:1px solid var(--glass-border);
+  border-radius:12px;overflow:hidden;background:var(--glass);
+  backdrop-filter:blur(10px);width:fit-content;
+}
+.stat{
+  padding:1.2rem 2rem;text-align:center;
+  border-right:1px solid var(--glass-border);
+}
+.stat:last-child{border-right:none}
+.stat-n{
+  font-family:var(--fh);font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--p2),var(--t));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;line-height:1.1;
+}
+.stat-l{font-size:12px;color:var(--muted);letter-spacing:0.04em;margin-top:2px}
+
+/* ── SECTION BASE ── */
+section{padding:100px 6%;position:relative;z-index:10}
+.s-label{
+  font-family:var(--fm);font-size:11px;color:var(--t);
+  letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:0.7rem;display:flex;align-items:center;gap:10px;
+}
+.s-label::before{content:'//';color:var(--muted);margin-right:2px}
+h2{
+  font-family:var(--fh);font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:700;color:var(--text);letter-spacing:-0.02em;
+  margin-bottom:0.6rem;
+}
+.s-sub{color:var(--muted2);font-size:15px;max-width:500px;margin-bottom:3.5rem;font-weight:300}
+
+/* ── ABOUT STRIP ── */
+#about{
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(124,111,255,0.04) 50%,var(--bg) 100%);
+  padding:60px 6%;
+}
+.about-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
+  align-items:center;
+}
+.about-text p{color:var(--muted2);font-size:15px;line-height:1.9;margin-bottom:1rem;font-weight:300}
+.about-text p strong{color:var(--text);font-weight:500}
+.about-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:16px;padding:1.8rem;backdrop-filter:blur(10px);
+}
+.about-card-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.about-card-row:last-child{border-bottom:none}
+.about-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(124,111,255,0.1);display:flex;align-items:center;
+  justify-content:center;font-size:16px;flex-shrink:0;
+}
+.about-key{font-size:12px;color:var(--muted);font-family:var(--fm)}
+.about-val{font-size:13px;color:var(--text);font-weight:500}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg2)}
+.skills-outer{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.skill-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:14px;padding:1.6rem;
+  backdrop-filter:blur(10px);
+  transition:border-color 0.3s,background 0.3s,transform 0.3s;
+  position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--p),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.skill-card:hover{
+  border-color:rgba(124,111,255,0.25);
+  background:rgba(255,255,255,0.06);
+  transform:translateY(-4px);
+}
+.skill-card:hover::before{opacity:1}
+.sk-head{
+  display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;
+}
+.sk-icon{
+  width:34px;height:34px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.sk-title{font-family:var(--fh);font-size:14px;font-weight:600;color:var(--text)}
+.sk-tags{display:flex;flex-wrap:wrap;gap:7px}
+.sk-tag{
+  font-family:var(--fm);font-size:11px;padding:4px 10px;
+  border-radius:100px;border:1px solid rgba(255,255,255,0.08);
+  color:var(--muted2);background:rgba(255,255,255,0.03);
+  transition:all 0.2s;cursor:default;
+}
+.sk-tag:hover{
+  color:var(--p2);border-color:rgba(124,111,255,0.4);
+  background:rgba(124,111,255,0.08);
+}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg)}
+.proj-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:20px;
+}
+.proj-card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:16px;padding:2rem;
+  backdrop-filter:blur(10px);
+  transition:transform 0.3s,border-color 0.3s;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+}
+.proj-card::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at top right, rgba(124,111,255,0.06) 0%, transparent 60%);
+  pointer-events:none;
+  opacity:0;transition:opacity 0.3s;
+}
+.proj-card:hover{transform:translateY(-6px);border-color:rgba(124,111,255,0.3)}
+.proj-card:hover::after{opacity:1}
+.proj-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.2rem}
+.proj-emoji{
+  width:48px;height:48px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  position:relative;
+}
+.proj-emoji::before{
+  content:'';position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(135deg,rgba(124,111,255,0.2),rgba(0,229,204,0.1));
+  border:1px solid rgba(255,255,255,0.1);
+}
+.proj-badge{
+  font-family:var(--fm);font-size:10px;letter-spacing:0.06em;
+  padding:3px 10px;border-radius:100px;
+}
+.badge-current{background:rgba(0,229,204,0.1);color:var(--t);border:1px solid rgba(0,229,204,0.2)}
+.badge-prev{background:rgba(124,111,255,0.1);color:var(--p2);border:1px solid rgba(124,111,255,0.2)}
+.proj-name{
+  font-family:var(--fh);font-size:18px;font-weight:700;
+  color:var(--text);margin-bottom:0.5rem;
+}
+.proj-co{font-size:12px;color:var(--muted);font-family:var(--fm);margin-bottom:0.8rem}
+.proj-desc{color:var(--muted2);font-size:13.5px;line-height:1.75;margin-bottom:1.4rem;flex:1;font-weight:300}
+.proj-stack{display:flex;flex-wrap:wrap;gap:6px}
+.p-tag{
+  font-family:var(--fm);font-size:11px;
+  padding:3px 9px;border-radius:4px;
+  background:rgba(124,111,255,0.08);
+  color:var(--p2);border:1px solid rgba(124,111,255,0.15);
+}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--bg2)}
+.exp-wrap{max-width:800px}
+.exp-item{
+  display:grid;grid-template-columns:180px 1fr;
+  gap:2rem;padding:2.5rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  position:relative;
+}
+.exp-item:last-child{border-bottom:none}
+.exp-left{}
+.exp-period{
+  font-family:var(--fm);font-size:12px;color:var(--muted);
+  margin-bottom:0.5rem;
+}
+.exp-period span{
+  display:inline-block;padding:3px 8px;border-radius:4px;
+  background:rgba(0,229,204,0.06);color:var(--t);
+  border:1px solid rgba(0,229,204,0.15);font-size:11px;
+  margin-top:4px;
+}
+.exp-loc{font-size:12px;color:var(--muted);margin-top:6px}
+.exp-right{}
+.exp-role{
+  font-family:var(--fh);font-size:20px;font-weight:700;
+  color:var(--text);margin-bottom:4px;letter-spacing:-0.01em;
+}
+.exp-co{
+  font-size:14px;margin-bottom:1rem;
+  background:linear-gradient(90deg,var(--p2),var(--t));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:500;
+}
+.exp-pts{list-style:none}
+.exp-pts li{
+  color:var(--muted2);font-size:14px;padding:5px 0 5px 18px;
+  position:relative;line-height:1.7;font-weight:300;
+}
+.exp-pts li::before{
+  content:'▸';position:absolute;left:0;
+  color:var(--p);font-size:10px;top:8px;
+}
+
+/* ── EDUCATION ── */
+#education{background:var(--bg)}
+.edu-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.edu-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:14px;padding:2rem;backdrop-filter:blur(10px);
+  position:relative;overflow:hidden;
+}
+.edu-card::before{
+  content:'';position:absolute;bottom:0;right:0;
+  width:120px;height:120px;
+  background:radial-gradient(circle,rgba(124,111,255,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.edu-tag{
+  font-family:var(--fm);font-size:11px;
+  background:rgba(124,111,255,0.1);color:var(--p2);
+  border:1px solid rgba(124,111,255,0.2);
+  padding:3px 10px;border-radius:100px;
+  display:inline-block;margin-bottom:1rem;
+}
+.edu-deg{
+  font-family:var(--fh);font-size:18px;font-weight:700;
+  color:var(--text);margin-bottom:0.5rem;line-height:1.3;
+}
+.edu-uni{color:var(--muted2);font-size:14px;margin-bottom:0.4rem;font-weight:300}
+.edu-yr{
+  font-family:var(--fm);font-size:13px;
+  background:linear-gradient(90deg,var(--p2),var(--t));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:500;
+}
+
+/* ── CONTACT ── */
+#contact{
+  background:var(--bg2);
+  text-align:center;
+}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-big{
+  font-family:var(--fh);
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:700;letter-spacing:-0.02em;
+  background:linear-gradient(135deg,var(--text) 0%,var(--p2) 50%,var(--t) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:1rem;line-height:1.1;
+}
+.contact-sub{color:var(--muted2);font-size:16px;margin-bottom:3rem;font-weight:300;line-height:1.8}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:2rem}
+.c-link{
+  display:flex;align-items:center;gap:9px;
+  padding:14px 24px;border-radius:10px;
+  border:1px solid var(--glass-border);
+  color:var(--text);text-decoration:none;font-size:14px;font-weight:500;
+  background:var(--glass);backdrop-filter:blur(10px);
+  transition:all 0.25s;
+}
+.c-link:hover{
+  border-color:rgba(124,111,255,0.4);
+  background:rgba(124,111,255,0.08);
+  color:var(--p2);transform:translateY(-3px);
+}
+.c-link svg{width:17px;height:17px;fill:currentColor;flex-shrink:0}
+.avail-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--fm);font-size:12px;color:var(--t);
+  background:rgba(0,229,204,0.06);border:1px solid rgba(0,229,204,0.2);
+  padding:8px 18px;border-radius:100px;letter-spacing:0.04em;
+}
+.avail-chip-dot{width:7px;height:7px;border-radius:50%;background:var(--t);animation:pulse-dot 1.5s infinite}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:1.8rem 6%;
+  border-top:1px solid rgba(255,255,255,0.05);
+  font-family:var(--fm);font-size:12px;color:var(--muted);
+  position:relative;z-index:10;
+}
+footer span{color:var(--p2)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.up{transform:translateY(30px)}
+.reveal.left{transform:translateX(-30px)}
+.reveal.right{transform:translateX(30px)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:0.9rem 4%}
+  .nav-links{display:none}
+  section{padding:70px 4%}
+  .about-inner{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr;gap:0.8rem}
+  .hero-stats{flex-wrap:wrap;width:100%}
+  .stat{flex:1;min-width:100px;padding:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .cursor{animation:none}
+  .nav-logo-dot,.avail-chip-dot,.hero-badge-dot{animation:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#hero">
+    <div class="nav-logo-dot"></div>
+    shekhar.phad
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a class="nav-cta" href="#contact">Hire me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">
+    <div class="hero-badge-dot"></div>
+    Open to new opportunities · Pune, India
+  </div>
+  <h1>
+    <span class="h1-line1">Senior .NET &amp;</span>
+    <span class="h1-name">WPF Developer</span>
+  </h1>
+  <div class="hero-term">
+    <span class="term-prefix">&gt;_</span>
+    <span id="typewriter"></span><span class="cursor"></span>
+  </div>
+  <p class="hero-desc">
+    I build <strong>enterprise desktop applications</strong> and <strong>real-time web systems</strong>
+    using C#, ASP.NET Core, and WPF. 7+ years turning complex requirements into
+    clean, scalable software — from smart classrooms to financial platforms.
+  </p>
+  <div class="hero-btns">
+    <a class="btn-glow" href="#contact"><span>Let's work together</span></a>
+    <a class="btn-ghost" href="#projects">See my work</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-n">7+</span>
+      <div class="stat-l">Years exp.</div>
+    </div>
+    <div class="stat">
+      <span class="stat-n">10+</span>
+      <div class="stat-l">Projects</div>
+    </div>
+    <div class="stat">
+      <span class="stat-n">M.Sc.</span>
+      <div class="stat-l">Computer Science</div>
+    </div>
+    <div class="stat">
+      <span class="stat-n">3</span>
+      <div class="stat-l">Companies</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text reveal left">
+      <div class="s-label">about me</div>
+      <h2 style="margin-bottom:1.2rem">Building software that matters</h2>
+      <p>I'm a full-stack .NET developer based in Pune with <strong>7+ years of experience</strong> across web and desktop application development. I started my career with PHP and transitioned into the Microsoft ecosystem — now specialising in <strong>C#, ASP.NET Core, and WPF</strong>.</p>
+      <p>At <strong>Senses Electronics</strong>, I build industrial-grade desktop apps and real-time web dashboards for educational technology products. My work touches hardware control, media streaming, AI integrations, and enterprise reporting.</p>
+      <p>I care deeply about <strong>clean architecture, maintainable code</strong>, and working closely with teams to ship software that actually works in the real world.</p>
+    </div>
+    <div class="about-card reveal right">
+      <div class="about-card-row">
+        <div class="about-icon">📍</div>
+        <div><div class="about-key">Location</div><div class="about-val">Pune, Maharashtra, India</div></div>
+      </div>
+      <div class="about-card-row">
+        <div class="about-icon">📧</div>
+        <div><div class="about-key">Email</div><div class="about-val">vkeyphad@gmail.com</div></div>
+      </div>
+      <div class="about-card-row">
+        <div class="about-icon">📱</div>
+        <div><div class="about-key">Phone</div><div class="about-val">+91 86684 85686</div></div>
+      </div>
+      <div class="about-card-row">
+        <div class="about-icon">🎓</div>
+        <div><div class="about-key">Education</div><div class="about-val">M.Sc. CS — SPPU, 2019</div></div>
+      </div>
+      <div class="about-card-row">
+        <div class="about-icon">⚡</div>
+        <div><div class="about-key">Specialisation</div><div class="about-val">ASP.NET Core · WPF · C#</div></div>
+      </div>
+      <div class="about-card-row">
+        <div class="about-icon">✅</div>
+        <div><div class="about-key">Status</div><div class="about-val" style="color:var(--t)">Available for hire</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="s-label">technical skills</div>
+    <h2>My toolkit</h2>
+    <p class="s-sub">Technologies I've used in production — across enterprise desktop apps, web APIs, and real-time systems.</p>
+  </div>
+  <div class="skills-outer">
+    <div class="skill-card reveal">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(124,111,255,0.12)">🔷</div>
+        <div class="sk-title">Backend / .NET</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">ASP.NET Core</span><span class="sk-tag">C#</span>
+        <span class="sk-tag">Web API</span><span class="sk-tag">Entity Framework</span>
+        <span class="sk-tag">SignalR</span><span class="sk-tag">Razor Pages</span>
+        <span class="sk-tag">LINQ</span><span class="sk-tag">MVC</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(0,229,204,0.1)">🖥️</div>
+        <div class="sk-title">Desktop / WPF</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">WPF</span><span class="sk-tag">XAML</span>
+        <span class="sk-tag">MVVM</span><span class="sk-tag">CefSharp</span>
+        <span class="sk-tag">WebView2</span><span class="sk-tag">VLC</span>
+        <span class="sk-tag">FFmpeg</span><span class="sk-tag">Electron.js</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(255,107,157,0.1)">🌐</div>
+        <div class="sk-title">Frontend</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">JavaScript</span><span class="sk-tag">jQuery</span>
+        <span class="sk-tag">Bootstrap</span><span class="sk-tag">AJAX</span>
+        <span class="sk-tag">HTML5</span><span class="sk-tag">CSS3</span>
+        <span class="sk-tag">PHP</span><span class="sk-tag">CodeIgniter</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(124,111,255,0.12)">🗄️</div>
+        <div class="sk-title">Database</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">SQL Server</span><span class="sk-tag">MySQL</span>
+        <span class="sk-tag">SQLite</span><span class="sk-tag">Stored Procedures</span>
+        <span class="sk-tag">Query Optimization</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(0,229,204,0.1)">🏗️</div>
+        <div class="sk-title">Architecture</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">Clean Architecture</span><span class="sk-tag">SOLID</span>
+        <span class="sk-tag">Repository Pattern</span><span class="sk-tag">MVVM</span>
+        <span class="sk-tag">Dependency Injection</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="sk-head">
+        <div class="sk-icon" style="background:rgba(255,107,157,0.1)">🛠️</div>
+        <div class="sk-title">Tools &amp; Methods</div>
+      </div>
+      <div class="sk-tags">
+        <span class="sk-tag">Git</span><span class="sk-tag">SVN</span>
+        <span class="sk-tag">Postman</span><span class="sk-tag">Swagger</span>
+        <span class="sk-tag">Jira</span><span class="sk-tag">Redmine</span>
+        <span class="sk-tag">Agile</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="s-label">featured work</div>
+    <h2>Projects I've shipped</h2>
+    <p class="s-sub">Production applications across education technology, healthcare, finance, and industrial control systems.</p>
+  </div>
+  <div class="proj-grid">
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-emoji">🖥️</div>
+        <span class="proj-badge badge-current">Current role</span>
+      </div>
+      <div class="proj-name">Senses Board</div>
+      <div class="proj-co">Senses Electronics · Smart Classroom Platform</div>
+      <div class="proj-desc">Interactive digital whiteboard for classrooms — drag-and-drop YouTube video embedding with AI-powered auto-transcription, a multi-module canvas, and modular control layers. Built for industrial environments.</div>
+      <div class="proj-stack">
+        <span class="p-tag">C# WPF</span><span class="p-tag">CefSharp</span>
+        <span class="p-tag">WebView2</span><span class="p-tag">YouTube API</span>
+        <span class="p-tag">OpenAI</span><span class="p-tag">MVVM</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-emoji">📡</div>
+        <span class="proj-badge badge-current">Current role</span>
+      </div>
+      <div class="proj-name">Senses Talk</div>
+      <div class="proj-co">Senses Electronics · Classroom Communication Tool</div>
+      <div class="proj-desc">Real-time classroom broadcasting system with audio/video streaming, file sharing, shared exam timers, and automated message scheduling. Integrated VLC and FFmpeg for media playback and control.</div>
+      <div class="proj-stack">
+        <span class="p-tag">ASP.NET Core</span><span class="p-tag">SignalR</span>
+        <span class="p-tag">VLC</span><span class="p-tag">FFmpeg</span><span class="p-tag">Nginx</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-emoji">⚙️</div>
+        <span class="proj-badge badge-current">Current role</span>
+      </div>
+      <div class="proj-name">Sense Manage</div>
+      <div class="proj-co">Senses Electronics · Panel Control &amp; Reporting</div>
+      <div class="proj-desc">Centralised web dashboard for real-time panel device monitoring, live scheduling, usage analytics, and Excel report export. Built with SignalR for real-time updates across multiple connected devices.</div>
+      <div class="proj-stack">
+        <span class="p-tag">ASP.NET Core</span><span class="p-tag">SignalR</span>
+        <span class="p-tag">Razor Pages</span><span class="p-tag">EF Core</span>
+        <span class="p-tag">SQL Server</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-emoji">🧠</div>
+        <span class="proj-badge badge-prev">Dev Space IT</span>
+      </div>
+      <div class="proj-name">Lavica</div>
+      <div class="proj-co">Mental Health Platform</div>
+      <div class="proj-desc">Secure mental health portal enabling appointment booking, encrypted patient-professional messaging, and user management. Designed with privacy-first architecture and a clean, accessible interface.</div>
+      <div class="proj-stack">
+        <span class="p-tag">ASP.NET Core MVC</span><span class="p-tag">EF Core</span>
+        <span class="p-tag">SQL Server</span><span class="p-tag">jQuery</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-emoji">💰</div>
+        <span class="proj-badge badge-prev">Dev Space IT</span>
+      </div>
+      <div class="proj-name">Kuiq.de</div>
+      <div class="proj-co">Loan Processing Portal · Germany</div>
+      <div class="proj-desc">Web-based loan management system with automated document processing, multi-step approval workflows, and secure transaction validation. Built for the German financial market with strict compliance requirements.</div>
+      <div class="proj-stack">
+        <span class="p-tag">ASP.NET Core</span><span class="p-tag">MVC</span>
+        <span class="p-tag">SQL Server</span><span class="p-tag">Bootstrap</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal">
+      <div class="proj-top">
+        <div class="proj-emoji">₿</div>
+        <span class="proj-badge badge-prev">Nipeksha Web</span>
+      </div>
+      <div class="proj-name">Crypto ATM System</div>
+      <div class="proj-co">Kiosk Application</div>
+      <div class="proj-desc">Hardware kiosk for real-time cryptocurrency transactions (BTC, ETH, LTC) with live pricing API sync, wallet integration, and a touchscreen-optimised Electron.js interface. Built for secure public deployment.</div>
+      <div class="proj-stack">
+        <span class="p-tag">Electron.js</span><span class="p-tag">Node.js</span>
+        <span class="p-tag">CodeIgniter</span><span class="p-tag">MySQL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="s-label">work history</div>
+    <h2>Where I've worked</h2>
+    <p class="s-sub">7+ years across product companies and agencies, owning the full development lifecycle.</p>
+  </div>
+  <div class="exp-wrap">
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Dec 2023 – Present<br><span>Current</span></div>
+        <div class="exp-loc">📍 Pune, India</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">C# WPF / ASP.NET Core Developer</div>
+        <div class="exp-co">Senses Electronics</div>
+        <ul class="exp-pts">
+          <li>Designed and developed modern WPF desktop apps using C#, XAML, and MVVM for industrial and educational control systems</li>
+          <li>Built and maintained RESTful APIs and backend services using ASP.NET Core, Entity Framework, and SQL Server</li>
+          <li>Integrated third-party tools — OpenAI transcription, CefSharp, WebView2, YouTube API, VLC, FFmpeg</li>
+          <li>Led feature refactoring of legacy WPF components with modern patterns and UI enhancements</li>
+          <li>Collaborated with hardware, QA, and cross-functional teams using Agile methodology</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Apr 2020 – Dec 2023<br><span>3.5 yrs</span></div>
+        <div class="exp-loc">📍 Nashik, India</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Full Stack Developer</div>
+        <div class="exp-co">Dev Space IT</div>
+        <ul class="exp-pts">
+          <li>Developed and maintained web and desktop applications across healthcare, finance, and childcare domains</li>
+          <li>Worked across ASP.NET Core, Entity Framework, WPF, PHP, and CodeIgniter</li>
+          <li>Implemented responsive UIs with JavaScript, jQuery, Bootstrap, and AJAX</li>
+          <li>Wrote clean, reusable code following SOLID principles and MVVM/MVC patterns</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <div class="exp-period">Aug 2017 – Mar 2020<br><span>2.5 yrs</span></div>
+        <div class="exp-loc">📍 Nashik, India</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">PHP Developer</div>
+        <div class="exp-co">Nipeksha Web Solutions Pvt. Ltd.</div>
+        <ul class="exp-pts">
+          <li>Built PHP-based web apps including a crypto ATM kiosk, social network (QwertyMates), and Global Credits Network auction platform</li>
+          <li>Integrated multiple payment gateways, REST APIs, and real-time features using MySQL and AJAX</li>
+          <li>Practised Agile methodology and version control with Git and SVN</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="reveal">
+    <div class="s-label">education</div>
+    <h2>Academic background</h2>
+    <p class="s-sub">Computer Science from Savitribai Phule Pune University, Maharashtra.</p>
+  </div>
+  <div class="edu-row">
+    <div class="edu-card reveal left">
+      <div class="edu-tag">Postgraduate</div>
+      <div class="edu-deg">Master of Computer Science (M.Sc.)</div>
+      <div class="edu-uni">Savitribai Phule Pune University, Maharashtra</div>
+      <div class="edu-yr">June 2019</div>
+    </div>
+    <div class="edu-card reveal right">
+      <div class="edu-tag">Undergraduate</div>
+      <div class="edu-deg">Bachelor of Computer Science (B.Sc.)</div>
+      <div class="edu-uni">Savitribai Phule Pune University, Maharashtra</div>
+      <div class="edu-yr">June 2016</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <div class="contact-big">Let's build something great</div>
+    <p class="contact-sub">
+      I'm currently open to full-time .NET / WPF developer roles in Pune or remote.<br>
+      Drop me a message — I respond within 24 hours.
+    </p>
+    <div class="contact-links">
+      <a class="c-link" href="mailto:vkeyphad@gmail.com">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        vkeyphad@gmail.com
+      </a>
+      <a class="c-link" href="tel:+918668485686">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        +91 86684 85686
+      </a>
+      <a class="c-link" href="https://linkedin.com/in/shekhar-phad" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+    <div class="avail-chip">
+      <div class="avail-chip-dot"></div>
+      Available for hire · Pune &amp; Remote
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed &amp; built by <span>Shekhar T. Phad</span> · Pune, India · 2025
+</footer>
+
+<script>
+/* ── PARTICLE CANVAS ── */
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.size = Math.random() * 1.5 + 0.3;
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.vy = (Math.random() - 0.5) * 0.3;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.5 ? '124,111,255' : '0,229,204';
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function drawLines() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(124,111,255,${0.06 * (1 - dist/120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawLines();
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ── TYPEWRITER ── */
+const lines = [
+  'ASP.NET Core & WPF Developer',
+  'C# · MVVM · Clean Architecture',
+  'Real-time systems with SignalR',
+  'Building smart industrial apps',
+  'Open to new roles in Pune'
+];
+let li = 0, ci = 0, del = false;
+const tw = document.getElementById('typewriter');
+function type() {
+  const line = lines[li];
+  if (!del) {
+    ci++;
+    tw.textContent = line.slice(0, ci);
+    if (ci === line.length) { del = true; setTimeout(type, 1800); return; }
+    setTimeout(type, 60);
+  } else {
+    ci--;
+    tw.textContent = line.slice(0, ci);
+    if (ci === 0) { del = false; li = (li+1) % lines.length; setTimeout(type, 400); return; }
+    setTimeout(type, 30);
+  }
+}
+setTimeout(type, 1000);
+
+/* ── SCROLL REVEAL ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+</script>
+</body>
+</html>
