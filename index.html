@@ -1,991 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shekhar Phad — Senior .NET &amp; WPF Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Shekhar Phad, Senior .NET and WPF Developer in Pune. Explore enterprise desktop applications, ASP.NET Core APIs, and real-time software projects.">
+<meta name="theme-color" content="#101014">
+<title>Shekhar Phad | .NET &amp; WPF Developer</title>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#05080f;
-  --bg2:#080d1a;
-  --surface:rgba(255,255,255,0.03);
-  --surface-hover:rgba(255,255,255,0.06);
-  --glass:rgba(255,255,255,0.04);
-  --glass-border:rgba(255,255,255,0.08);
-  --p:#7C6FFF;
-  --p2:#A78BFF;
-  --t:#00E5CC;
-  --t2:#00FFE0;
-  --pink:#FF6B9D;
-  --text:#EEF0FF;
-  --muted:#6B7A99;
-  --muted2:#9BA3BC;
-  --fh:'Space Grotesk',sans-serif;
-  --fb:'Inter',sans-serif;
-  --fm:'JetBrains Mono',monospace;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden;line-height:1.7}
 
-/* ── CANVAS BG ── */
-#canvas-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* A self-contained portfolio: no libraries, font downloads, or build step. */
+:root{color-scheme:dark;--bg:#101014;--surface:#17171d;--surface-2:#1d1d25;--tint:#131318;--text:#f2f0f6;--muted:#acaab8;--soft:#8e8b9e;--border:#2b2935;--accent:#b8a0ff;--accent-solid:#b59afa;--accent-text:#211332;--green:#a7d9bd;--header:rgba(16,16,20,.9);--shadow:0 24px 70px #0004;--sans:"Segoe UI",Inter,Arial,sans-serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}body.light{color-scheme:light;--bg:#faf9fc;--surface:#fff;--surface-2:#f1edf7;--tint:#f3f0f7;--text:#22202b;--muted:#625d71;--soft:#716a7f;--border:#ded8e8;--accent:#6f46b6;--accent-solid:#7045b3;--accent-text:#fff;--green:#286d49;--header:rgba(250,249,252,.93);--shadow:0 24px 70px #50326912}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}svg{display:block}.icon{width:20px;height:20px;flex-shrink:0}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.15;letter-spacing:-.045em}h2{font-size:clamp(30px,3.2vw,44px);font-weight:600;margin-bottom:20px}h3{letter-spacing:-.02em}strong{font-weight:600;color:var(--text)}.container{width:min(1160px,calc(100% - 96px));margin-inline:auto}.section{padding-block:104px}.section-tinted{background:var(--tint);border-block:1px solid var(--border)}.section-label{display:flex;align-items:center;gap:22px;font:11px/1.5 var(--mono);letter-spacing:.14em;color:var(--accent);margin-bottom:34px}.label-line{height:1px;background:var(--border);width:70px}.eyebrow{font:10px/1.6 var(--mono);letter-spacing:.12em;color:var(--soft)}.section-heading{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;margin-bottom:34px}.section-heading h2{margin-bottom:14px}.section-heading p{color:var(--muted);margin:0}.section-note{font:10px/1.6 var(--mono);letter-spacing:.08em;color:var(--soft);display:flex;align-items:center;gap:14px;padding-bottom:5px}.section-note .icon{width:16px;height:16px}.section-aside{font-size:14px;text-align:right}.button{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:50px;padding:13px 21px;border:1px solid transparent;border-radius:7px;font-size:13px;font-weight:600;transition:background .18s,transform .18s,border-color .18s}.button:hover{transform:translateY(-2px)}.button .icon{width:17px;height:17px}.button-primary{background:var(--accent-solid);color:var(--accent-text);box-shadow:0 5px 25px #a17bf51c}.button-primary:hover{filter:brightness(1.08)}.button-secondary{background:var(--surface);border-color:var(--border)}.button-secondary:hover{border-color:var(--accent)}.button-small{min-height:40px;padding:9px 16px;background:var(--text);color:var(--bg);font-size:12px;gap:18px}.text-link{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--accent)}.text-link .icon{width:17px;height:17px;transition:transform .2s}.text-link:hover .icon{transform:translate(3px,-2px)}.icon-button{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:transparent;border-radius:7px;flex-shrink:0}.icon-button:hover{background:var(--surface-2);border-color:var(--accent)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:fixed;z-index:1000;top:-80px;left:20px;padding:10px 20px;background:var(--accent-solid);color:var(--accent-text);border-radius:5px}.skip-link:focus{top:10px}
+/* Navigation */
+.site-header{position:sticky;top:0;z-index:50;background:var(--header);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:30px}.brand{display:flex;align-items:center;gap:13px;flex-shrink:0}.brand-mark{font-size:30px;font-weight:750;letter-spacing:-.1em;width:44px;line-height:1.2}.brand-mark span{color:var(--accent)}.brand-name{font-size:13px;font-weight:600;line-height:1.6}.brand-name>span{display:block;font-size:10px;color:var(--muted);font-weight:400}.nav-links{display:flex;gap:28px;margin-left:auto}.nav-links a{font-size:13px;color:var(--muted);transition:color .2s;position:relative}.nav-links a:hover,.nav-links a.active{color:var(--text)}.nav-links a.active:after{content:"";position:absolute;width:4px;height:4px;background:var(--accent);border-radius:50%;left:50%;bottom:-10px}.nav-actions{display:flex;gap:12px;align-items:center}.theme-toggle{border:0;color:var(--muted)}.theme-toggle .icon{width:18px;height:18px}.menu-toggle{display:none}
+/* Hero */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:38px;min-height:660px;padding-block:74px 72px}.availability{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:500;color:var(--green);margin-bottom:31px}.availability>span,.current-badge i,.profile-status i{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 0 4px #a7d9bd0d;flex-shrink:0}.hero-kicker{font-size:9px;letter-spacing:.09em;color:var(--muted);margin-bottom:18px}.hero h1{font-size:clamp(40px,4.6vw,63px);font-weight:600;letter-spacing:-.055em;line-height:1.12;margin-bottom:25px;white-space:nowrap}.hero h1 em{font-style:normal;color:var(--accent)}.hero-description{max-width:450px;font-size:15px;line-height:1.8;color:var(--muted);margin-bottom:29px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px}.hero-meta{display:flex;align-items:center;gap:16px;color:var(--soft);font-size:11px;margin-top:26px}.hero-meta>span{display:inline-flex;gap:7px;align-items:center}.hero-meta .icon{width:14px;height:14px}.meta-divider{width:1px;height:12px;background:var(--border)}.hero-visual{position:relative;height:415px;min-width:0;display:flex;align-items:center;justify-content:center}.visual-halo{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,#9775e625,transparent 68%);filter:blur(12px)}.visual-orbit{position:absolute;width:350px;height:350px;border-radius:50%;border:1px solid #a489df17;transform:rotate(-22deg) scaleX(1.2)}.orbit-two{width:415px;height:415px;transform:rotate(32deg) scaleX(.86);border-style:dashed}.code-window{position:relative;width:100%;max-width:430px;background:#18171f;border:1px solid #3c334b;border-radius:12px;box-shadow:0 30px 80px #0005;transform:rotate(-2deg);overflow:hidden;color:#d7d1e5}.window-bar{height:42px;display:flex;align-items:center;gap:20px;border-bottom:1px solid #2b2835;padding:0 17px;font:10px var(--mono);color:#a39ab1;background:#211e29}.window-dots{display:flex;gap:5px}.window-dots i{width:6px;height:6px;border-radius:50%;background:#66516e}.window-dots i:first-child{background:#b07a84}.window-dots i:nth-child(2){background:#b2a077}.window-dots i:nth-child(3){background:#7ca58e}.window-label{margin-left:auto;color:#b49bdc}.code-content{padding:26px 18px 30px;font:11px/2.35 var(--mono);white-space:nowrap}.line-no{display:inline-block;width:30px;color:#71697f;font-size:9px;user-select:none}.syntax-muted{color:#8a8298}.syntax-purple{color:#c0a4f0}.syntax-gold{color:#e1c69c}.syntax-green{color:#acd5b5}.window-status{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-top:1px solid #2b2835;font:9px var(--mono);color:#9a91a9}.window-status>span{display:flex;align-items:center;gap:7px}.window-status i{width:4px;height:4px;border-radius:50%;background:#a7d9bd}.window-status .icon{width:13px;height:13px}.stack-chip{position:absolute;z-index:2;top:6px;right:-9px;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:11px 14px;display:flex;align-items:center;gap:11px;box-shadow:var(--shadow);transform:rotate(2deg)}.stack-chip-icon{color:var(--accent);padding:8px;background:var(--surface-2);border-radius:6px}.stack-chip-icon .icon{width:18px;height:18px}.stack-chip>div>span{display:block;font:8px var(--mono);color:var(--soft);letter-spacing:.08em;margin-bottom:4px}.stack-chip strong{font-size:11px;font-weight:500}.stack-chip>.icon{width:14px;height:14px;color:var(--green);margin-left:7px}.experience-chip{position:absolute;left:-10px;bottom:13px;display:flex;align-items:center;gap:13px;border:1px solid #53456b;background:#282132;color:#eee7fa;border-radius:10px;padding:13px 20px;transform:rotate(2deg);box-shadow:var(--shadow)}.experience-chip>strong{font-size:39px;font-weight:500;line-height:1;letter-spacing:-.08em;color:#d0b5fa}.experience-chip strong span{font-size:23px;vertical-align:top}.experience-chip>div{font-size:10px;line-height:1.6;color:#c2b7d1}.visual-caption{position:absolute;right:0;bottom:-16px;display:flex;align-items:center;gap:9px;color:var(--soft);font:8px var(--mono)}.visual-caption>span{width:18px;height:1px;background:var(--soft)}
+/* Facts + about */
+.stats-band{border-block:1px solid var(--border);background:var(--surface)}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding-block:29px}.stats>div{padding:3px 35px;border-left:1px solid var(--border);display:flex;align-items:center;gap:17px}.stats>div:first-child{padding-left:0;border:0}.stats strong{font-size:32px;line-height:1;letter-spacing:-.06em;font-weight:500;white-space:nowrap}.stats strong span{color:var(--accent);font-size:24px}.stats>div>span{font-size:10px;color:var(--muted);line-height:1.5;max-width:86px}.about-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:90px;align-items:start}.about-layout>div>p{font-size:14px;color:var(--muted);max-width:550px}.about-layout .large-copy{font-size:18px;line-height:1.7;color:var(--text);margin-bottom:21px}.about-layout .text-link{margin-top:13px}.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}.profile-top{display:flex;align-items:center;gap:15px;padding:24px;border-bottom:1px solid var(--border)}.monogram{position:relative;display:grid;place-items:center;width:51px;height:51px;border-radius:12px;font-size:18px;font-weight:600;letter-spacing:-.05em;background:var(--surface-2);color:var(--accent);border:1px solid var(--border)}.monogram span{position:absolute;bottom:-2px;right:-2px;width:10px;height:10px;background:var(--green);border:3px solid var(--surface);border-radius:50%}.profile-top h3{font-size:15px;margin:0 0 6px}.profile-top p{font-size:10px;color:var(--muted);margin:0}.profile-card dl{margin:0;padding:10px 24px}.profile-card dl>div{display:grid;grid-template-columns:116px 1fr;gap:8px;padding:11px 0;align-items:baseline}.profile-card dt{display:flex;gap:9px;align-items:center;font-size:11px;color:var(--muted)}.profile-card dt .icon{width:14px;height:14px;color:var(--soft)}.profile-card dd{margin:0;font-size:11px;overflow-wrap:anywhere}.profile-card dd a:hover{color:var(--accent)}.profile-status{display:flex;gap:8px;align-items:center;font-size:10px;color:var(--green);padding:14px 24px;background:var(--surface-2);border-top:1px solid var(--border)}
+/* Work */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:27px}.filter{display:flex;align-items:center;gap:11px;border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 14px;border-radius:6px;font-size:11px;transition:background .2s,color .2s}.filter>span{font:9px var(--mono);opacity:.75}.filter:hover{background:var(--surface-2);color:var(--text)}.filter.active{background:var(--surface-2);color:var(--text);border-color:var(--border)}.filter.active>span{color:var(--accent)}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}.project-card{min-width:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}.project-card[hidden]{display:none}.project-card:hover{transform:translateY(-4px);border-color:#796293;box-shadow:0 15px 32px #0002}.project-art{height:142px;position:relative;overflow:hidden;background:#25212f;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center}.art-grid{position:absolute;inset:0;background-image:linear-gradient(#a196be09 1px,transparent 1px),linear-gradient(90deg,#a196be09 1px,transparent 1px);background-size:23px 23px;mask-image:radial-gradient(ellipse,#000,transparent 78%)}.project-art:after{content:"";position:absolute;width:140px;height:140px;border:1px solid #a49abc20;border-radius:50%;left:calc(50% - 70px);top:0;box-shadow:0 0 0 22px #aaa0ca06,0 0 0 45px #aaa0ca04}.art-glyph{z-index:1;width:57px;height:57px;display:grid;place-items:center;background:#35303f;border:1px solid #5f526f;border-radius:14px;box-shadow:0 10px 30px #0002;transform:rotate(-7deg);color:#c6b3e6}.art-glyph .icon{width:26px;height:26px}.art-tag{position:absolute;bottom:12px;left:16px;font:8px var(--mono);letter-spacing:.03em;color:#c3b9d2}.art-line{position:absolute;width:38px;height:5px;border-radius:4px;background:#89759d33;transform:rotate(-25deg)}.art-line.a{left:18%;top:31px}.art-line.b{right:14%;top:49px;width:25px}.art-line.c{right:19%;bottom:30px;width:42px}.art-1{background:#1e292b}.art-1 .art-glyph{background:#283b3d;border-color:#436364;color:#aacbca;transform:rotate(6deg)}.art-1 .art-tag{color:#b6cdcc}.art-1 .art-line{background:#739d9d33}.art-2{background:#27252c}.art-2 .art-glyph{background:#3a343e;border-color:#655468;color:#d1b7ce;transform:rotate(-4deg)}.project-body{display:flex;flex-direction:column;flex:1;padding:22px 22px 19px}.project-company{font:10px/1.5 var(--mono);letter-spacing:.015em;color:var(--soft);margin-bottom:10px}.project-body h3{font-size:21px;font-weight:550;margin-bottom:12px}.project-description{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:18px;flex:1}.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:5px;margin:0}.tags li{font:10px/1.6 var(--mono);padding:4px 7px;border:1px solid var(--border);border-radius:4px;color:var(--muted);background:var(--surface-2)}.project-open{display:flex;justify-content:space-between;align-items:center;margin-top:21px;padding:13px 0 0;border:0;border-top:1px solid var(--border);background:transparent;font-size:12px;font-weight:600;width:100%;text-align:left}.project-open .icon{width:16px;height:16px;color:var(--accent)}.project-open:hover{color:var(--accent)}
+/* Expertise */
+.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.skill-card{padding:24px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}.skill-title{display:flex;gap:13px;align-items:center;margin-bottom:22px}.skill-title h3{font-size:15px;font-weight:550;margin:0}.skill-icon{display:grid;place-items:center;color:var(--accent);width:34px;height:34px;background:var(--surface-2);border:1px solid var(--border);border-radius:7px}.skill-icon .icon{width:17px;height:17px}.skill-tags{display:flex;flex-wrap:wrap;gap:8px 13px;list-style:none;padding:0;margin:0}.skill-tags li{font-size:12px;color:var(--muted)}.skill-tags li:not(:last-child):after{content:"·";margin-left:13px;color:var(--soft)}
+/* Journey */
+.experience-item{display:grid;grid-template-columns:235px 1fr;gap:40px}.experience-date{padding-top:4px;display:flex;flex-direction:column;gap:7px;font:11px/1.6 var(--mono);color:var(--muted)}.experience-date>span+span{font:10px var(--sans);color:var(--soft)}.experience-content{padding:0 0 37px 29px;border-left:1px solid var(--border);position:relative}.experience-content:before{content:"";position:absolute;top:6px;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--tint)}.experience-item:last-child .experience-content{padding-bottom:0}.experience-item+.experience-item{padding-top:0}.experience-heading{display:flex;justify-content:space-between;gap:18px;margin-bottom:16px}.company-name{font-size:12px;color:var(--accent);margin-bottom:8px;font-weight:500}.experience-heading h3{font-size:21px;line-height:1.35;margin:0;font-weight:550}.current-badge{display:inline-flex;height:25px;align-items:center;gap:6px;font-size:9px;color:var(--green);border:1px solid var(--border);padding:3px 8px;border-radius:5px}.current-badge i{width:4px;height:4px}.experience-content ul{padding:0 0 0 15px;margin:0;color:var(--muted);font-size:13px;line-height:1.85}.experience-content li{padding-left:4px;margin-bottom:5px}.experience-content li::marker{color:var(--soft);font-size:8px}.education-heading{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:40px;margin-top:46px;margin-bottom:23px}.education-heading h3{font-size:20px;font-weight:500;margin:0}.education-heading>span{font:9px var(--mono);letter-spacing:.1em;color:var(--soft)}.education-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.education-card{display:flex;gap:17px;padding:25px;background:var(--surface);border:1px solid var(--border);border-radius:10px}.education-card>.icon{color:var(--accent);width:23px;height:23px;margin-top:3px}.education-card .eyebrow{font-size:9px;color:var(--accent);margin-bottom:9px}.education-card h3{font-size:15px;line-height:1.5;letter-spacing:-.02em;margin-bottom:7px;font-weight:550}.education-card p:last-child{font-size:10px;color:var(--muted);margin:0}
+/* Contact + dialogs */
+.contact-panel{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:65px 35px 47px;background:var(--surface);border:1px solid var(--border);border-radius:14px}.contact-orb{position:absolute;z-index:-1;width:600px;height:500px;left:calc(50% - 300px);top:-130px;background:radial-gradient(ellipse,#a984ef13,transparent 65%);pointer-events:none}.contact-panel .availability{justify-content:center;font:9px var(--mono);letter-spacing:.08em;margin-bottom:25px}.contact-panel h2{font-size:clamp(35px,4.4vw,54px);font-weight:550;line-height:1.12;margin-bottom:20px}.contact-panel>p:not(.availability):not(.copy-status){font-size:12px;line-height:1.9;color:var(--muted)}.contact-email{display:flex;align-items:center;justify-content:center;gap:15px;margin:25px 0}.contact-email>a{font-size:clamp(17px,2.5vw,27px);color:var(--accent);font-weight:500;letter-spacing:-.025em;display:inline-flex;gap:15px;align-items:center}.contact-email>a .icon{width:24px;height:24px}.copy-email{width:33px;height:33px;color:var(--muted)}.copy-email .icon{width:14px;height:14px}.contact-links{display:flex;justify-content:center;gap:26px;font-size:10px;color:var(--muted)}.contact-links a{display:flex;gap:8px;align-items:center}.contact-links a:hover{color:var(--accent)}.contact-links .icon{width:14px;height:14px}.contact-links a>.icon:last-of-type{width:12px;height:12px}.copy-status{font-size:11px;color:var(--green);min-height:18px;margin:14px 0 0}.footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-block:27px;font-size:10px;color:var(--soft)}.footer .brand{gap:12px}.footer .brand-mark{font-size:26px;width:34px}.footer p{margin:0}.footer .text-link{font-size:10px;color:var(--muted)}.footer .icon{width:14px;height:14px}.project-dialog{color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:28px;width:min(570px,calc(100% - 32px));max-height:calc(100dvh - 50px);box-shadow:var(--shadow)}.project-dialog::backdrop{background:#09070dbc;backdrop-filter:blur(5px)}.dialog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.dialog-mark{width:48px;height:48px;display:grid;place-items:center;color:var(--accent);background:var(--surface-2);border-radius:9px;margin-bottom:24px}.project-dialog h2{font-size:32px;margin-bottom:10px}.dialog-company{font-size:12px;color:var(--muted);margin-bottom:24px}.dialog-description{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:26px}.project-dialog h3{font-size:13px;letter-spacing:0}.project-dialog .tags li{font-size:10px}.dialog-footer{border-top:1px solid var(--border);margin-top:28px;padding-top:21px}.dialog-footer p{font-size:11px;color:var(--muted);margin-bottom:7px}body:has(dialog[open]){overflow:hidden}
+@media(min-width:1450px){.hero{min-height:710px}.hero h1{font-size:66px}}
+@media(max-width:1100px){.container{width:calc(100% - 64px)}.nav-links{gap:20px}.nav{gap:20px}.hero{gap:28px;min-height:620px}.hero h1{font-size:clamp(38px,4.8vw,52px)}.code-content{font-size:10px;padding-inline:13px}.line-no{width:23px}.hero-visual{height:390px}.visual-orbit{width:300px;height:300px}.orbit-two{width:340px;height:340px}.stack-chip{right:0}.experience-chip{left:0}.stats>div{padding-inline:22px;gap:13px}.about-layout{gap:45px}.project-grid{gap:16px}.project-body{padding:19px 18px}.project-description{font-size:13px}.experience-item{grid-template-columns:200px 1fr;gap:25px}.profile-card dl{padding-inline:20px}.profile-card dl>div{grid-template-columns:95px 1fr}.skill-card{padding:20px}.hero-description{font-size:14px}}
+@media(max-width:860px){.brand-name>span{display:none}.nav-links{gap:17px}.nav{gap:16px}.nav-contact{display:none}.hero{gap:24px;grid-template-columns:1fr 1fr;padding-block:55px;min-height:580px}.hero h1{font-size:38px}.hero-kicker{font-size:8px}.hero-description{font-size:13px}.hero-actions .button{font-size:11px;padding:12px 14px;gap:12px}.hero-meta{gap:10px;font-size:9px}.hero-visual{height:340px}.code-content{font-size:8.5px;line-height:2.5;padding:24px 9px}.line-no{width:20px;font-size:8px}.window-bar{font-size:9px;gap:13px;padding-inline:12px}.window-status{font-size:7px}.stack-chip{top:-4px;padding:10px;gap:8px}.stack-chip>div>span{font-size:7px}.stack-chip strong{font-size:10px}.stack-chip-icon{padding:6px}.experience-chip{bottom:-2px;padding:12px 15px}.experience-chip>strong{font-size:32px}.experience-chip>div{font-size:9px}.visual-caption{bottom:-30px;font-size:7px}.visual-orbit{width:260px;height:260px}.orbit-two{width:310px;height:310px}.visual-halo{width:300px;height:300px}.stats{padding-block:26px}.stats>div{flex-direction:column;align-items:flex-start;padding-inline:24px;gap:9px}.stats>div>span{max-width:none}.stats strong{font-size:29px}.section{padding-block:75px}.about-layout{gap:30px}.about-layout>div>p{font-size:13px}.about-layout .large-copy{font-size:16px}.profile-top{padding:20px 17px;gap:10px}.profile-top h3{font-size:13px}.profile-top p{font-size:9px}.profile-card dl{padding-inline:17px}.profile-card dl>div{grid-template-columns:1fr;gap:5px;padding-block:9px}.profile-card dd{padding-left:23px}.profile-status{font-size:9px;padding-inline:17px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.experience-item{grid-template-columns:160px 1fr;gap:18px}.experience-heading h3{font-size:18px}.education-card{padding:21px 17px;gap:13px}.education-card h3{font-size:14px}}
+@media(max-width:620px){html{scroll-padding-top:84px}.container{width:calc(100% - 40px)}.nav{height:70px}.brand-mark{font-size:29px;width:37px}.brand{gap:10px}.brand-name{font-size:12px}.nav-actions{gap:5px}.menu-toggle{display:inline-flex}.nav-links{display:none;position:absolute;top:69px;left:0;right:0;padding:14px 20px 22px;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 12px 20px #0002;flex-direction:column;gap:2px}.nav-links.open{display:flex}.nav-links a{font-size:14px;padding:11px 9px;border-radius:4px}.nav-links a:hover{background:var(--surface)}.nav-links a.active:after{left:auto;right:12px;top:50%;bottom:auto}.hero{display:flex;flex-direction:column;align-items:stretch;gap:39px;padding-block:42px 52px;min-height:0}.availability{font-size:10px;margin-bottom:26px}.hero-kicker{font-size:8px;letter-spacing:.065em;margin-bottom:16px}.hero h1{font-size:clamp(32px,8.8vw,52px);line-height:1.13;margin-bottom:20px}.hero-description{font-size:14px;max-width:460px;line-height:1.8;margin-bottom:25px}.hero-actions .button{min-height:48px;padding:12px 17px;font-size:12px;gap:18px}.hero-meta{font-size:10px;margin-top:23px;gap:14px}.hero-visual{height:325px;max-width:420px;width:100%;margin:auto}.code-window{width:calc(100% - 13px);max-width:390px}.code-content{font-size:10px;line-height:2.35;padding:22px 16px}.line-no{font-size:8px;width:27px}.window-bar{padding-inline:15px;font-size:9px}.window-status{font-size:8px}.stack-chip{right:0;top:-1px;padding:10px 13px}.stack-chip strong{font-size:10px}.experience-chip{bottom:0;left:0}.visual-caption{bottom:-24px;font-size:7px}.visual-orbit{width:270px;height:270px}.orbit-two{width:300px;height:300px}.stats{grid-template-columns:repeat(2,1fr);padding-block:0}.stats>div{padding:23px 0 23px 24px;flex-direction:row;align-items:center;gap:17px;border-left:1px solid var(--border)}.stats>div:first-child{padding:23px 0}.stats>div:nth-child(3){padding-left:0;border-left:0}.stats>div:nth-child(n+3){border-top:1px solid var(--border)}.stats strong{font-size:29px;min-width:42px}.stats>div>span{font-size:9px;max-width:76px}.stats>div:nth-child(4)>strong{font-size:25px}.section{padding-block:62px}.section-label{font-size:9px;gap:18px;margin-bottom:27px}h2{font-size:31px}.section-heading{display:block;margin-bottom:28px}.section-heading p{font-size:13px}.section-note,.section-aside{display:none}.about-layout{grid-template-columns:1fr;gap:29px}.about-layout>div>p{font-size:14px}.about-layout .large-copy{font-size:17px}.profile-top{padding:22px;gap:14px}.profile-top h3{font-size:15px}.profile-top p{font-size:10px}.profile-card dl{padding:10px 22px}.profile-card dl>div{grid-template-columns:106px 1fr;padding-block:11px;gap:8px}.profile-card dd{padding-left:0;font-size:11px}.profile-status{font-size:10px;padding-inline:22px}.filter-bar{gap:4px;margin-bottom:22px}.filter{font-size:10px;padding:9px 10px;gap:8px}.project-grid{grid-template-columns:1fr;gap:20px}.project-art{height:153px}.project-body{padding:23px}.project-body h3{font-size:23px}.project-company{font-size:10px}.project-description{font-size:13px;line-height:1.8}.tags li{font-size:9px}.project-open{font-size:12px}.skills-grid{grid-template-columns:1fr;gap:13px}.skill-card{padding:23px}.skill-title{margin-bottom:16px}.skill-title h3{font-size:16px}.skill-tags li{font-size:12px}.experience-item{grid-template-columns:1fr;gap:14px}.experience-date{flex-direction:row;align-items:center;gap:17px;font-size:10px;padding-left:23px}.experience-content{padding-left:23px;padding-bottom:34px}.experience-item:last-child .experience-content{padding-bottom:0}.experience-heading h3{font-size:19px}.experience-heading{gap:10px}.company-name{font-size:12px}.experience-content ul{font-size:12px}.education-heading{margin-top:35px;padding-top:30px;gap:17px}.education-heading h3{font-size:18px}.education-heading>span{font-size:8px}.education-grid{grid-template-columns:1fr;gap:13px}.education-card{padding:23px;gap:16px}.education-card h3{font-size:15px}.education-card p:last-child{font-size:11px}.contact-panel{padding:43px 18px 27px;border-radius:11px}.contact-panel .availability{font-size:8px;gap:7px;margin-bottom:25px}.contact-panel h2{font-size:34px}.contact-panel>p:not(.availability):not(.copy-status){font-size:12px}.desktop-break{display:none}.contact-email{gap:9px;margin-top:25px}.contact-email>a{font-size:18px;gap:7px}.contact-email>a .icon{width:17px;height:17px}.copy-email{width:29px;height:29px}.contact-links{font-size:10px;gap:20px}.footer{flex-wrap:wrap;gap:16px;padding-block:24px}.footer .brand{font-size:10px}.footer p{font-size:9px}.footer .text-link{width:100%;justify-content:center;border-top:1px solid var(--border);padding-top:17px}.project-dialog{padding:23px}.project-dialog h2{font-size:29px}.dialog-description{font-size:13px}}
+@media(max-width:370px){.container{width:calc(100% - 32px)}.hero-actions{gap:8px}.hero-actions .button{font-size:11px;padding-inline:13px;gap:12px}.code-content{font-size:8.5px;padding-inline:12px}.line-no{width:22px}.contact-email>a{font-size:16px}.contact-email{gap:6px}.contact-panel{padding-inline:13px}.contact-panel h2{font-size:30px}.stats>div{gap:10px;padding-left:17px}.stats>div>span{font-size:8px}.filter{font-size:9px;padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{.site-header,.hero-visual,.filter-bar,.project-open,.theme-toggle,.copy-email,.footer,dialog{display:none!important}body,body.light{--bg:white;--surface:white;--tint:white;--text:#111;--muted:#444;--soft:#555;--border:#ddd;--accent:#543278;background:white;color:#111}.container{width:100%}.section{padding-block:25px}.hero{display:block;min-height:0;padding-block:25px}.hero h1{font-size:38px}.project-art{display:none}.project-grid{grid-template-columns:repeat(2,1fr)}.project-card{break-inside:avoid}.project-card[hidden]{display:flex}.contact-panel{padding:25px}.contact-links{display:flex}.stats{padding:15px}.about-layout{gap:30px}}
 
-/* ── GLOBAL NOISE OVERLAY ── */
-body::before{
-  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-  opacity:0.4;
-}
 
-/* ── NAV ── */
-nav{
-  position:fixed;top:0;width:100%;z-index:200;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1rem 6%;
-  background:rgba(5,8,15,0.7);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(124,111,255,0.1);
-  transition:all 0.3s;
-}
-nav.scrolled{background:rgba(5,8,15,0.92);border-bottom-color:rgba(124,111,255,0.2)}
-.nav-logo{
-  font-family:var(--fm);font-size:14px;color:var(--p2);
-  text-decoration:none;letter-spacing:0.05em;
-  display:flex;align-items:center;gap:8px;
-}
-.nav-logo-dot{
-  width:8px;height:8px;border-radius:50%;background:var(--t);
-  animation:pulse-dot 2s ease-in-out infinite;
-}
-@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(0,229,204,0.5)}50%{box-shadow:0 0 0 6px rgba(0,229,204,0)}}
-.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
-.nav-links a{
-  color:var(--muted);font-size:13px;text-decoration:none;
-  letter-spacing:0.03em;transition:color 0.2s;position:relative;padding-bottom:2px;
-}
-.nav-links a::after{
-  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
-  background:linear-gradient(90deg,var(--p),var(--t));
-  transition:width 0.3s;
-}
-.nav-links a:hover{color:var(--text)}
-.nav-links a:hover::after{width:100%}
-.nav-cta{
-  padding:8px 20px;border-radius:6px;font-size:13px;font-weight:500;
-  background:linear-gradient(135deg,var(--p),var(--p2));
-  color:#fff;text-decoration:none;transition:opacity 0.2s;
-}
-.nav-cta:hover{opacity:0.85}
-
-/* ── HERO ── */
-#hero{
-  min-height:100vh;display:flex;flex-direction:column;
-  justify-content:center;padding:0 6%;padding-top:90px;
-  position:relative;z-index:10;
-}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--fm);font-size:12px;color:var(--t);
-  background:rgba(0,229,204,0.06);border:1px solid rgba(0,229,204,0.2);
-  padding:6px 14px;border-radius:100px;margin-bottom:2rem;width:fit-content;
-  letter-spacing:0.06em;
-}
-.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--t);animation:pulse-dot 1.5s infinite}
-h1{
-  font-family:var(--fh);
-  font-size:clamp(3rem,6vw,5.5rem);
-  font-weight:700;line-height:1.05;
-  letter-spacing:-0.03em;margin-bottom:1.5rem;
-}
-.h1-line1{display:block;color:var(--text)}
-.h1-name{
-  display:block;
-  background:linear-gradient(135deg,#7C6FFF 0%,#A78BFF 40%,#00E5CC 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  padding-bottom:4px;
-}
-.hero-term{
-  font-family:var(--fm);font-size:16px;color:var(--t);
-  margin-bottom:1.8rem;min-height:28px;
-  display:flex;align-items:center;gap:8px;
-}
-.term-prefix{color:var(--muted)}
-.cursor{display:inline-block;width:2px;height:18px;background:var(--t);animation:blink 1s step-end infinite;vertical-align:middle}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.hero-desc{
-  color:var(--muted2);font-size:17px;line-height:1.85;
-  max-width:580px;margin-bottom:2.5rem;font-weight:300;
-}
-.hero-desc strong{color:var(--text);font-weight:500}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:4rem}
-.btn-glow{
-  padding:14px 32px;border-radius:8px;font-size:14px;font-weight:600;
-  font-family:var(--fb);text-decoration:none;cursor:pointer;border:none;
-  background:linear-gradient(135deg,var(--p),var(--p2));
-  color:#fff;position:relative;overflow:hidden;transition:transform 0.2s;
-  letter-spacing:0.02em;
-}
-.btn-glow::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,var(--p2),var(--t));
-  opacity:0;transition:opacity 0.3s;
-}
-.btn-glow:hover{transform:translateY(-2px)}
-.btn-glow:hover::before{opacity:1}
-.btn-glow span{position:relative;z-index:1}
-.btn-ghost{
-  padding:13px 32px;border-radius:8px;font-size:14px;font-weight:500;
-  font-family:var(--fb);text-decoration:none;cursor:pointer;
-  border:1px solid rgba(124,111,255,0.3);
-  color:var(--text);background:transparent;
-  transition:border-color 0.2s,background 0.2s,transform 0.2s;
-  letter-spacing:0.02em;
-}
-.btn-ghost:hover{border-color:var(--p);background:rgba(124,111,255,0.08);transform:translateY(-2px)}
-.hero-stats{
-  display:flex;gap:0;border:1px solid var(--glass-border);
-  border-radius:12px;overflow:hidden;background:var(--glass);
-  backdrop-filter:blur(10px);width:fit-content;
-}
-.stat{
-  padding:1.2rem 2rem;text-align:center;
-  border-right:1px solid var(--glass-border);
-}
-.stat:last-child{border-right:none}
-.stat-n{
-  font-family:var(--fh);font-size:2rem;font-weight:700;
-  background:linear-gradient(135deg,var(--p2),var(--t));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  display:block;line-height:1.1;
-}
-.stat-l{font-size:12px;color:var(--muted);letter-spacing:0.04em;margin-top:2px}
-
-/* ── SECTION BASE ── */
-section{padding:100px 6%;position:relative;z-index:10}
-.s-label{
-  font-family:var(--fm);font-size:11px;color:var(--t);
-  letter-spacing:0.15em;text-transform:uppercase;
-  margin-bottom:0.7rem;display:flex;align-items:center;gap:10px;
-}
-.s-label::before{content:'//';color:var(--muted);margin-right:2px}
-h2{
-  font-family:var(--fh);font-size:clamp(2rem,3.5vw,2.8rem);
-  font-weight:700;color:var(--text);letter-spacing:-0.02em;
-  margin-bottom:0.6rem;
-}
-.s-sub{color:var(--muted2);font-size:15px;max-width:500px;margin-bottom:3.5rem;font-weight:300}
-
-/* ── ABOUT STRIP ── */
-#about{
-  background:linear-gradient(180deg,var(--bg) 0%,rgba(124,111,255,0.04) 50%,var(--bg) 100%);
-  padding:60px 6%;
-}
-.about-inner{
-  display:grid;grid-template-columns:1fr 1fr;gap:3rem;
-  align-items:center;
-}
-.about-text p{color:var(--muted2);font-size:15px;line-height:1.9;margin-bottom:1rem;font-weight:300}
-.about-text p strong{color:var(--text);font-weight:500}
-.about-card{
-  background:var(--glass);border:1px solid var(--glass-border);
-  border-radius:16px;padding:1.8rem;backdrop-filter:blur(10px);
-}
-.about-card-row{
-  display:flex;align-items:center;gap:12px;
-  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);
-}
-.about-card-row:last-child{border-bottom:none}
-.about-icon{
-  width:36px;height:36px;border-radius:8px;
-  background:rgba(124,111,255,0.1);display:flex;align-items:center;
-  justify-content:center;font-size:16px;flex-shrink:0;
-}
-.about-key{font-size:12px;color:var(--muted);font-family:var(--fm)}
-.about-val{font-size:13px;color:var(--text);font-weight:500}
-
-/* ── SKILLS ── */
-#skills{background:var(--bg2)}
-.skills-outer{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:16px;
-}
-.skill-card{
-  background:var(--glass);border:1px solid var(--glass-border);
-  border-radius:14px;padding:1.6rem;
-  backdrop-filter:blur(10px);
-  transition:border-color 0.3s,background 0.3s,transform 0.3s;
-  position:relative;overflow:hidden;
-}
-.skill-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:1px;
-  background:linear-gradient(90deg,transparent,var(--p),transparent);
-  opacity:0;transition:opacity 0.3s;
-}
-.skill-card:hover{
-  border-color:rgba(124,111,255,0.25);
-  background:rgba(255,255,255,0.06);
-  transform:translateY(-4px);
-}
-.skill-card:hover::before{opacity:1}
-.sk-head{
-  display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;
-}
-.sk-icon{
-  width:34px;height:34px;border-radius:8px;
-  display:flex;align-items:center;justify-content:center;font-size:17px;
-}
-.sk-title{font-family:var(--fh);font-size:14px;font-weight:600;color:var(--text)}
-.sk-tags{display:flex;flex-wrap:wrap;gap:7px}
-.sk-tag{
-  font-family:var(--fm);font-size:11px;padding:4px 10px;
-  border-radius:100px;border:1px solid rgba(255,255,255,0.08);
-  color:var(--muted2);background:rgba(255,255,255,0.03);
-  transition:all 0.2s;cursor:default;
-}
-.sk-tag:hover{
-  color:var(--p2);border-color:rgba(124,111,255,0.4);
-  background:rgba(124,111,255,0.08);
-}
-
-/* ── PROJECTS ── */
-#projects{background:var(--bg)}
-.proj-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-  gap:20px;
-}
-.proj-card{
-  background:var(--glass);
-  border:1px solid var(--glass-border);
-  border-radius:16px;padding:2rem;
-  backdrop-filter:blur(10px);
-  transition:transform 0.3s,border-color 0.3s;
-  position:relative;overflow:hidden;display:flex;flex-direction:column;
-}
-.proj-card::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at top right, rgba(124,111,255,0.06) 0%, transparent 60%);
-  pointer-events:none;
-  opacity:0;transition:opacity 0.3s;
-}
-.proj-card:hover{transform:translateY(-6px);border-color:rgba(124,111,255,0.3)}
-.proj-card:hover::after{opacity:1}
-.proj-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.2rem}
-.proj-emoji{
-  width:48px;height:48px;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;font-size:22px;
-  position:relative;
-}
-.proj-emoji::before{
-  content:'';position:absolute;inset:0;border-radius:12px;
-  background:linear-gradient(135deg,rgba(124,111,255,0.2),rgba(0,229,204,0.1));
-  border:1px solid rgba(255,255,255,0.1);
-}
-.proj-badge{
-  font-family:var(--fm);font-size:10px;letter-spacing:0.06em;
-  padding:3px 10px;border-radius:100px;
-}
-.badge-current{background:rgba(0,229,204,0.1);color:var(--t);border:1px solid rgba(0,229,204,0.2)}
-.badge-prev{background:rgba(124,111,255,0.1);color:var(--p2);border:1px solid rgba(124,111,255,0.2)}
-.proj-name{
-  font-family:var(--fh);font-size:18px;font-weight:700;
-  color:var(--text);margin-bottom:0.5rem;
-}
-.proj-co{font-size:12px;color:var(--muted);font-family:var(--fm);margin-bottom:0.8rem}
-.proj-desc{color:var(--muted2);font-size:13.5px;line-height:1.75;margin-bottom:1.4rem;flex:1;font-weight:300}
-.proj-stack{display:flex;flex-wrap:wrap;gap:6px}
-.p-tag{
-  font-family:var(--fm);font-size:11px;
-  padding:3px 9px;border-radius:4px;
-  background:rgba(124,111,255,0.08);
-  color:var(--p2);border:1px solid rgba(124,111,255,0.15);
-}
-
-/* ── EXPERIENCE ── */
-#experience{background:var(--bg2)}
-.exp-wrap{max-width:800px}
-.exp-item{
-  display:grid;grid-template-columns:180px 1fr;
-  gap:2rem;padding:2.5rem 0;
-  border-bottom:1px solid rgba(255,255,255,0.05);
-  position:relative;
-}
-.exp-item:last-child{border-bottom:none}
-.exp-left{}
-.exp-period{
-  font-family:var(--fm);font-size:12px;color:var(--muted);
-  margin-bottom:0.5rem;
-}
-.exp-period span{
-  display:inline-block;padding:3px 8px;border-radius:4px;
-  background:rgba(0,229,204,0.06);color:var(--t);
-  border:1px solid rgba(0,229,204,0.15);font-size:11px;
-  margin-top:4px;
-}
-.exp-loc{font-size:12px;color:var(--muted);margin-top:6px}
-.exp-right{}
-.exp-role{
-  font-family:var(--fh);font-size:20px;font-weight:700;
-  color:var(--text);margin-bottom:4px;letter-spacing:-0.01em;
-}
-.exp-co{
-  font-size:14px;margin-bottom:1rem;
-  background:linear-gradient(90deg,var(--p2),var(--t));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  font-weight:500;
-}
-.exp-pts{list-style:none}
-.exp-pts li{
-  color:var(--muted2);font-size:14px;padding:5px 0 5px 18px;
-  position:relative;line-height:1.7;font-weight:300;
-}
-.exp-pts li::before{
-  content:'';position:absolute;left:0;
-  color:var(--p);font-size:10px;top:8px;
-}
-
-/* ── EDUCATION ── */
-#education{background:var(--bg)}
-.edu-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.edu-card{
-  background:var(--glass);border:1px solid var(--glass-border);
-  border-radius:14px;padding:2rem;backdrop-filter:blur(10px);
-  position:relative;overflow:hidden;
-}
-.edu-card::before{
-  content:'';position:absolute;bottom:0;right:0;
-  width:120px;height:120px;
-  background:radial-gradient(circle,rgba(124,111,255,0.08) 0%,transparent 70%);
-  pointer-events:none;
-}
-.edu-tag{
-  font-family:var(--fm);font-size:11px;
-  background:rgba(124,111,255,0.1);color:var(--p2);
-  border:1px solid rgba(124,111,255,0.2);
-  padding:3px 10px;border-radius:100px;
-  display:inline-block;margin-bottom:1rem;
-}
-.edu-deg{
-  font-family:var(--fh);font-size:18px;font-weight:700;
-  color:var(--text);margin-bottom:0.5rem;line-height:1.3;
-}
-.edu-uni{color:var(--muted2);font-size:14px;margin-bottom:0.4rem;font-weight:300}
-.edu-yr{
-  font-family:var(--fm);font-size:13px;
-  background:linear-gradient(90deg,var(--p2),var(--t));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  font-weight:500;
-}
-
-/* ── CONTACT ── */
-#contact{
-  background:var(--bg2);
-  text-align:center;
-}
-.contact-inner{max-width:600px;margin:0 auto}
-.contact-big{
-  font-family:var(--fh);
-  font-size:clamp(2rem,4vw,3.5rem);
-  font-weight:700;letter-spacing:-0.02em;
-  background:linear-gradient(135deg,var(--text) 0%,var(--p2) 50%,var(--t) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  margin-bottom:1rem;line-height:1.1;
-}
-.contact-sub{color:var(--muted2);font-size:16px;margin-bottom:3rem;font-weight:300;line-height:1.8}
-.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:2rem}
-.c-link{
-  display:flex;align-items:center;gap:9px;
-  padding:14px 24px;border-radius:10px;
-  border:1px solid var(--glass-border);
-  color:var(--text);text-decoration:none;font-size:14px;font-weight:500;
-  background:var(--glass);backdrop-filter:blur(10px);
-  transition:all 0.25s;
-}
-.c-link:hover{
-  border-color:rgba(124,111,255,0.4);
-  background:rgba(124,111,255,0.08);
-  color:var(--p2);transform:translateY(-3px);
-}
-.c-link svg{width:17px;height:17px;fill:currentColor;flex-shrink:0}
-.avail-chip{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--fm);font-size:12px;color:var(--t);
-  background:rgba(0,229,204,0.06);border:1px solid rgba(0,229,204,0.2);
-  padding:8px 18px;border-radius:100px;letter-spacing:0.04em;
-}
-.avail-chip-dot{width:7px;height:7px;border-radius:50%;background:var(--t);animation:pulse-dot 1.5s infinite}
-
-/* ── FOOTER ── */
-footer{
-  text-align:center;padding:1.8rem 6%;
-  border-top:1px solid rgba(255,255,255,0.05);
-  font-family:var(--fm);font-size:12px;color:var(--muted);
-  position:relative;z-index:10;
-}
-footer span{color:var(--p2)}
-
-/* ── REVEAL ── */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
-.reveal.up{transform:translateY(30px)}
-.reveal.left{transform:translateX(-30px)}
-.reveal.right{transform:translateX(30px)}
-.reveal.visible{opacity:1;transform:none}
-
-/* ── MOBILE ── */
-@media(max-width:768px){
-  nav{padding:0.9rem 4%}
-  .nav-links{display:none}
-  section{padding:70px 4%}
-  .about-inner{grid-template-columns:1fr}
-  .exp-item{grid-template-columns:1fr;gap:0.8rem}
-  .hero-stats{flex-wrap:wrap;width:100%}
-  .stat{flex:1;min-width:100px;padding:1rem}
-}
-@media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  .cursor{animation:none}
-  .nav-logo-dot,.avail-chip-dot,.hero-badge-dot{animation:none}
-}
+/* Decorative orbits stay inside the layout on small screens. */
+@media(max-width:620px){.visual-orbit{transform:none;width:85%;height:auto;aspect-ratio:1}.orbit-two{width:96%;transform:none}.contact-orb{width:100%;left:0}}
 </style>
 </head>
 <body>
-
-<canvas id="canvas-bg"></canvas>
-
-<nav id="nav">
-  <a class="nav-logo" href="#hero">
-    <div class="nav-logo-dot"></div>
-    Shekhar T. Phad
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a class="nav-cta" href="#contact">Hire me</a></li>
-  </ul>
-</nav>
-
-<section id="hero">
-  <div class="hero-badge">
-    <div class="hero-badge-dot"></div>
-    Open to new opportunities · Pune, India
-  </div>
-  <h1>
-    <span class="h1-line1">Senior .NET &amp;</span>
-    <span class="h1-name">WPF Specialist</span>
-  </h1>
-  <div class="hero-term">
-    <span class="term-prefix">&gt;_</span>
-    <span id="typewriter"></span><span class="cursor"></span>
-  </div>
-  <p class="hero-desc">
-    I build <strong>enterprise desktop applications</strong> and <strong>high-performance web systems</strong>
-    using C#, ASP.NET Core, and WPF. Over 9 years of turning intricate enterprise logic into
-    clean, scalable software solutions.
-  </p>
-  <div class="hero-btns">
-    <a class="btn-glow" href="#contact"><span>Let's work together</span></a>
-    <a class="btn-ghost" href="#projects">See my work</a>
-  </div>
-  <div class="hero-stats">
-    <div class="stat">
-      <span class="stat-n">9+</span>
-      <div class="stat-l">Years exp.</div>
-    </div>
-    <div class="stat">
-      <span class="stat-n">12+</span>
-      <div class="stat-l">Projects Shipped</div>
-    </div>
-    <div class="stat">
-      <span class="stat-n">M.Sc.</span>
-      <div class="stat-l">Computer Science</div>
-    </div>
-    <div class="stat">
-      <span class="stat-n">3</span>
-      <div class="stat-l">Companies</div>
-    </div>
-  </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><nav class="nav container" aria-label="Main navigation">
+<a class="brand" href="#home" aria-label="Shekhar Phad home"><span class="brand-mark">sp<span>.</span></span><span class="brand-name">Shekhar Phad<span>Software developer</span></span></a>
+<div class="nav-links" id="navigation"><a href="#about">About</a><a href="#projects">Work</a><a href="#skills">Expertise</a><a href="#experience">Experience</a></div>
+<div class="nav-actions"><button class="icon-button theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button><a class="button button-small nav-contact" href="#contact">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+</nav></header>
+<main id="main">
+<section class="hero container" id="home" aria-labelledby="hero-title">
+<div class="hero-copy"><p class="availability"><span></span>Open to new opportunities</p><p class="eyebrow hero-kicker">SHEKHAR PHAD / SENIOR .NET &amp; WPF DEVELOPER</p><h1 id="hero-title">Thoughtful code.<br><em>Real-world impact.</em></h1><p class="hero-description">I turn complex ideas into dependable <strong>desktop applications</strong> and <strong>web systems.</strong> Built with C#, .NET, and a little attention to detail.</p><div class="hero-actions"><a class="button button-primary" href="#projects">Explore my work <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="button button-secondary" href="mailto:vkeyphad@gmail.com">Get in touch <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div><div class="hero-meta"><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Pune, India</span><span class="meta-divider"></span><span>Desktop · Web · Real-time</span></div></div>
+<div class="hero-visual" aria-label="Developer profile: C#, .NET, WPF and clean architecture"><div class="visual-halo"></div><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="code-window"><div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>developer.cs</span><span class="window-label">C#</span></div><div class="code-content"><div><span class="line-no">01</span><span class="syntax-muted">// Behind the software</span></div><div><span class="line-no">02</span><span class="syntax-purple">var</span> <span class="syntax-gold">developer</span> = <span class="syntax-purple">new</span></div><div><span class="line-no">03</span>{</div><div><span class="line-no">04</span>&nbsp;&nbsp;Name = <span class="syntax-green">"Shekhar Phad"</span>,</div><div><span class="line-no">05</span>&nbsp;&nbsp;Focus = <span class="syntax-green">".NET &amp; WPF"</span>,</div><div><span class="line-no">06</span>&nbsp;&nbsp;Approach = <span class="syntax-green">"Clean by design"</span></div><div><span class="line-no">07</span>};</div></div><div class="window-status"><span><i></i>Always building. Always learning.</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></div></div><div class="stack-chip"><span class="stack-chip-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 6-10 6L2 9l10-6Zm-10 12 10 6 10-6M2 12l10 6 10-6"/></svg></span><div><span>THE FOUNDATION</span><strong>Clean architecture.</strong></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div><div class="experience-chip"><strong>9<span>+</span></strong><div>years of turning<br>ideas into software</div></div><div class="visual-caption"><span></span>Crafted with purpose, built to last.</div></div>
 </section>
-
-<section id="about">
-  <div class="about-inner">
-    <div class="about-text reveal left">
-      <div class="s-label">about me</div>
-      <h2 style="margin-bottom:1.2rem">Building software that matters</h2>
-      <p>I'm a senior full-stack framework developer based in Pune with <strong>9+ years of experience</strong> across web and desktop application development. I specialize in writing clean code structures within the Microsoft ecosystem, emphasizing <strong>C#, ASP.NET Core, and WPF Architecture</strong>.</p>
-      <p>At <strong>Senses Electronics</strong>, I architect smart-classroom components and automated tracking systems using real-time communication layers, AI capabilities, and hardware-interactive pipelines.</p>
-      <p>I care deeply about <strong>Clean Architecture patterns, SOLID principles</strong>, and working closely with cross-functional teams to deploy highly optimized enterprise code.</p>
-    </div>
-    <div class="about-card reveal right">
-      <div class="about-card-row">
-        <div class="about-icon">📍</div>
-        <div><div class="about-key">Location</div><div class="about-val">Pune, Maharashtra, India</div></div>
-      </div>
-      <div class="about-card-row">
-        <div class="about-icon">📧</div>
-        <div><div class="about-key">Email</div><div class="about-val">vkeyphad@gmail.com</div></div>
-      </div>
-      <div class="about-card-row">
-        <div class="about-icon">📱</div>
-        <div><div class="about-key">Phone</div><div class="about-val">+91 86684 85686 / 97626 15066</div></div>
-      </div>
-      <div class="about-card-row">
-        <div class="about-icon">🎓</div>
-        <div><div class="about-key">Education</div><div class="about-val">M.Sc. CS — SPPU, 2019</div></div>
-      </div>
-      <div class="about-card-row">
-        <div class="about-icon">⚡</div>
-        <div><div class="about-key">Specialisation</div><div class="about-val">ASP.NET Core · WPF · Architecture</div></div>
-      </div>
-      <div class="about-card-row">
-        <div class="about-icon">✅</div>
-        <div><div class="about-key">Status</div><div class="about-val" style="color:var(--t)">Available for hire</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="reveal">
-    <div class="s-label">technical skills</div>
-    <h2>My toolkit</h2>
-    <p class="s-sub">Technologies I've used in production — across enterprise desktop apps, web APIs, and real-time systems.</p>
-  </div>
-  <div class="skills-outer">
-    <div class="skill-card reveal">
-      <div class="sk-head">
-        <div class="sk-icon" style="background:rgba(124,111,255,0.12)">🔷</div>
-        <div class="sk-title">Backend / .NET</div>
-      </div>
-      <div class="sk-tags">
-        <span class="sk-tag">ASP.NET Core</span><span class="sk-tag">C#</span>
-        <span class="sk-tag">Web API</span><span class="sk-tag">Entity Framework</span>
-        <span class="sk-tag">SignalR</span><span class="sk-tag">Microservices</span>
-        <span class="sk-tag">Razor Pages</span><span class="sk-tag">LINQ</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="sk-head">
-        <div class="sk-icon" style="background:rgba(0,229,204,0.1)">🖥️</div>
-        <div class="sk-title">Desktop / WPF</div>
-      </div>
-      <div class="sk-tags">
-        <span class="sk-tag">WPF</span><span class="sk-tag">XAML</span>
-        <span class="sk-tag">MVVM</span><span class="sk-tag">CefSharp</span>
-        <span class="sk-tag">WebView2</span><span class="sk-tag">VLC</span>
-        <span class="sk-tag">FFmpeg</span><span class="sk-tag">Electron.js</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="sk-head">
-        <div class="sk-icon" style="background:rgba(255,107,157,0.1)">🌐</div>
-        <div class="sk-title">Frontend</div>
-      </div>
-      <div class="sk-tags">
-        <span class="sk-tag">JavaScript</span><span class="sk-tag">jQuery</span>
-        <span class="sk-tag">Bootstrap</span><span class="sk-tag">AJAX</span>
-        <span class="sk-tag">HTML5</span><span class="sk-tag">CSS3</span>
-        <span class="sk-tag">PHP</span><span class="sk-tag">Node.js</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="sk-head">
-        <div class="sk-icon" style="background:rgba(124,111,255,0.12)">🗄️</div>
-        <div class="sk-title">Database</div>
-      </div>
-      <div class="sk-tags">
-        <span class="sk-tag">SQL Server</span><span class="sk-tag">MySQL</span>
-        <span class="sk-tag">SQLite</span><span class="sk-tag">Schema Design</span>
-        <span class="sk-tag">Query Optimization</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="sk-head">
-        <div class="sk-icon" style="background:rgba(0,229,204,0.1)">🏗️</div>
-        <div class="sk-title">Architecture</div>
-      </div>
-      <div class="sk-tags">
-        <span class="sk-tag">Clean Architecture</span><span class="sk-tag">SOLID</span>
-        <span class="sk-tag">Repository Pattern</span><span class="sk-tag">MVVM</span>
-        <span class="sk-tag">Dependency Injection</span>
-      </div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="sk-head">
-        <div class="sk-icon" style="background:rgba(255,107,157,0.1)">🛠️</div>
-        <div class="sk-title">Tools &amp; Integrations</div>
-      </div>
-      <div class="sk-tags">
-        <span class="sk-tag">OpenAI</span><span class="sk-tag">Git / SVN</span>
-        <span class="sk-tag">Postman</span><span class="sk-tag">Swagger</span>
-        <span class="sk-tag">Jira</span><span class="sk-tag">Redmine</span>
-        <span class="sk-tag">Agile/Scrum</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="reveal">
-    <div class="s-label">featured work</div>
-    <h2>Projects I've shipped</h2>
-    <p class="s-sub">Production applications across education technology, healthcare, finance, and industrial control systems.</p>
-  </div>
-  <div class="proj-grid">
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">👁️</div>
-        <span class="proj-badge badge-current">AI Attendance Platform</span>
-      </div>
-      <div class="proj-name">SenseEye</div>
-      <div class="proj-co">Senses Electronics · AI Attendance Tracking</div>
-      <div class="proj-desc">A real-time facial recognition-based attendance platform. Developed using secure ASP.NET Core RESTful APIs for face logging, AI integration metrics, and a clean web management interface dashboard.</div>
-      <div class="proj-stack">
-        <span class="p-tag">C# API</span><span class="p-tag">AI Integration</span>
-        <span class="p-tag">Razor Pages</span><span class="p-tag">SQL Server</span>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">🖥️</div>
-        <span class="proj-badge badge-current">Desktop App</span>
-      </div>
-      <div class="proj-name">Senses Board</div>
-      <div class="proj-co">Senses Electronics · Smart Classroom Platform</div>
-      <div class="proj-desc">Interactive digital whiteboard for classrooms — drag-and-drop YouTube video embedding with AI-powered auto-transcription, a multi-module canvas, and modular control layers. Built for industrial environments.</div>
-      <div class="proj-stack">
-        <span class="p-tag">C# WPF</span><span class="p-tag">CefSharp</span>
-        <span class="p-tag">WebView2</span><span class="p-tag">YouTube API</span>
-        <span class="p-tag">OpenAI</span><span class="p-tag">MVVM</span>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">📡</div>
-        <span class="proj-badge badge-current">Streaming Api</span>
-      </div>
-      <div class="proj-name">Senses Talk</div>
-      <div class="proj-co">Senses Electronics · Classroom Communication Tool</div>
-      <div class="proj-desc">Real-time classroom broadcasting system with audio/video streaming, file sharing, shared exam timers, and automated message scheduling. Integrated VLC and FFmpeg for media playback and control.</div>
-      <div class="proj-stack">
-        <span class="p-tag">ASP.NET Core</span><span class="p-tag">SignalR</span>
-        <span class="p-tag">VLC</span><span class="p-tag">FFmpeg</span><span class="p-tag">Nginx</span>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">⚙️</div>
-        <span class="proj-badge badge-current">Device Analytics</span>
-      </div>
-      <div class="proj-name">Sense Manage</div>
-      <div class="proj-co">Senses Electronics · Panel Control &amp; Reporting</div>
-      <div class="proj-desc">Centralised web dashboard for real-time panel device monitoring, live scheduling, usage analytics, and Excel report export. Built with SignalR for real-time updates across multiple connected devices.</div>
-      <div class="proj-stack">
-        <span class="p-tag">ASP.NET Core</span><span class="p-tag">SignalR</span>
-        <span class="p-tag">Razor Pages</span><span class="p-tag">EF Core</span>
-        <span class="p-tag">SQL Server</span>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">🔑</div>
-        <span class="proj-badge badge-current">Security System</span>
-      </div>
-      <div class="proj-name">Licenses</div>
-      <div class="proj-co">Senses Electronics · License Management</div>
-      <div class="proj-desc">Internal security system engineered for software product license generation, feature key activation logic, and encrypted administration controls.</div>
-      <div class="proj-stack">
-        <span class="p-tag">Razor Pages</span><span class="p-tag">Bootstrap</span>
-        <span class="p-tag">SQL Server</span><span class="p-tag">Security Logic</span>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">🧠</div>
-        <span class="proj-badge badge-prev">Full Stack Portal</span>
-      </div>
-      <div class="proj-name">Lavica</div>
-      <div class="proj-co">Mental Health Platform</div>
-      <div class="proj-desc">Secure mental health portal enabling appointment booking, encrypted patient-professional messaging, and user management. Designed with privacy-first architecture and a clean, accessible interface.</div>
-      <div class="proj-stack">
-        <span class="p-tag">ASP.NET Core MVC</span><span class="p-tag">EF Core</span>
-        <span class="p-tag">SQL Server</span><span class="p-tag">jQuery</span>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">💰</div>
-        <span class="proj-badge badge-prev">Fintech Web</span>
-      </div>
-      <div class="proj-name">Kuiq.de</div>
-      <div class="proj-co">Loan Processing Portal · Germany</div>
-      <div class="proj-desc">Web-based loan management system with automated document processing, multi-step approval workflows, and secure transaction validation. Built for the German financial market with strict compliance requirements.</div>
-      <div class="proj-stack">
-        <span class="p-tag">ASP.NET Core</span><span class="p-tag">MVC</span>
-        <span class="p-tag">SQL Server</span><span class="p-tag">Bootstrap</span>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">🧸</div>
-        <span class="proj-badge badge-prev">Desktop Client</span>
-      </div>
-      <div class="proj-name">Daycare</div>
-      <div class="proj-co">Dev Space IT · Care Administration</div>
-      <div class="proj-desc">Childcare management desktop application designed for secure day provider onboarding, parent accounts registration, and integrated tracking workflows.</div>
-      <div class="proj-stack">
-        <span class="p-tag">C# WPF</span><span class="p-tag">MySQL</span>
-        <span class="p-tag">MVVM Pattern</span><span class="p-tag">Desktop UI</span>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-top">
-        <div class="proj-emoji">₿</div>
-        <span class="proj-badge badge-prev">Kiosk App</span>
-      </div>
-      <div class="proj-name">Crypto ATM System</div>
-      <div class="proj-co">Kiosk Application</div>
-      <div class="proj-desc">Hardware kiosk for real-time cryptocurrency transactions (BTC, ETH, LTC) with live pricing API sync, wallet integration, and a touchscreen-optimised Electron.js interface. Built for secure public deployment.</div>
-      <div class="proj-stack">
-        <span class="p-tag">Electron.js</span><span class="p-tag">Node.js</span>
-        <span class="p-tag">CodeIgniter</span><span class="p-tag">MySQL</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="experience">
-  <div class="reveal">
-    <div class="s-label">work history</div>
-    <h2>Where I've worked</h2>
-    <p class="s-sub">9+ years across product companies and agile agencies, owning the full development lifecycle.</p>
-  </div>
-  <div class="exp-wrap">
-
-    <div class="exp-item reveal">
-      <div class="exp-left">
-        <div class="exp-period">Dec 2023 – Present<br><span>Current</span></div>
-        <div class="exp-loc">📍 Pune, India</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">C# WPF / ASP.NET Core Developer</div>
-        <div class="exp-co">Senses Electronics</div>
-        <ul class="exp-pts">
-          <li>Designed and developed modern WPF desktop apps using C#, XAML, and MVVM for industrial and educational control systems</li>
-          <li>Built and maintained RESTful APIs and backend services using ASP.NET Core, Entity Framework, and SQL Server</li>
-          <li>Led the development of SenseEye real-time AI facial recognition attendance module components and dashboards</li>
-          <li>Integrated third-party tools — OpenAI transcription, CefSharp, WebView2, YouTube API, VLC, FFmpeg</li>
-          <li>Led feature refactoring of legacy WPF components with modern async data handling architecture</li>
-          <li>Collaborated with hardware, QA, and cross-functional teams using Agile methodology</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-left">
-        <div class="exp-period">Apr 2020 – Dec 2023<br><span>3.5 yrs</span></div>
-        <div class="exp-loc">📍 Nashik, India</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">Full Stack Developer</div>
-        <div class="exp-co">Dev Space IT</div>
-        <ul class="exp-pts">
-          <li>Developed and maintained web and desktop applications across healthcare, finance, and childcare domains</li>
-          <li>Built end-to-end user structures across ASP.NET Core, Entity Framework, WPF, PHP, and CodeIgniter</li>
-          <li>Implemented responsive, performance-tuned frontend interfaces with JavaScript, jQuery, Bootstrap, and AJAX</li>
-          <li>Wrote clean, reusable code following SOLID principles and MVVM/MVC design patterns</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item reveal">
-      <div class="exp-left">
-        <div class="exp-period">Aug 2017 – Mar 2020<br><span>2.5 yrs</span></div>
-        <div class="exp-loc">📍 Nashik, India</div>
-      </div>
-      <div class="exp-right">
-        <div class="exp-role">PHP Developer</div>
-        <div class="exp-co">Nipeksha Web Solutions Pvt. Ltd.</div>
-        <ul class="exp-pts">
-          <li>Built PHP-based web apps including a crypto ATM kiosk, social networks, and real-time portal systems</li>
-          <li>Integrated third-party payment gateways, external web services, and responsive REST APIs</li>
-          <li>Practised Agile methodology and team version control structures using Git and SVN</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="education">
-  <div class="reveal">
-    <div class="s-label">education</div>
-    <h2>Academic background</h2>
-    <p class="s-sub">Computer Science from Savitribai Phule Pune University, Maharashtra.</p>
-  </div>
-  <div class="edu-row">
-    <div class="edu-card reveal left">
-      <div class="edu-tag">Postgraduate</div>
-      <div class="edu-deg">Master of Computer Science (M.Sc.)</div>
-      <div class="edu-uni">Savitribai Phule Pune University, Maharashtra</div>
-      <div class="edu-yr">June 2019</div>
-    </div>
-    <div class="edu-card reveal right">
-      <div class="edu-tag">Undergraduate</div>
-      <div class="edu-deg">Bachelor of Computer Science (B.Sc.)</div>
-      <div class="edu-uni">Savitribai Phule Pune University, Maharashtra</div>
-      <div class="edu-yr">June 2016</div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="contact-inner reveal">
-    <div class="contact-big">Let's build something great</div>
-    <p class="contact-sub">
-      I'm currently open to full-time Senior .NET / WPF developer roles in Pune or hybrid/remote.<br>
-      Drop me a message — I respond within 24 hours.
-    </p>
-    <div class="contact-links">
-      <a class="c-link" href="mailto:vkeyphad@gmail.com">
-        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        vkeyphad@gmail.com
-      </a>
-      <a class="c-link" href="tel:+918668485686">
-        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-        +91 86684 85686
-      </a>
-      <a class="c-link" href="https://linkedin.com/in/shekhar-phad" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 1 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
-        LinkedIn Profile
-      </a>
-    </div>
-    <div class="avail-chip">
-      <div class="avail-chip-dot"></div>
-      Available for hire · Pune, Nashik &amp; Remote
-    </div>
-  </div>
-</section>
-
-<footer>
-  Designed &amp; built by <span>Shekhar T. Phad</span> · Pune, India · 2026
-</footer>
-
+<div class="stats-band"><div class="container stats"><div><strong>9<span>+</span></strong><span>Years of experience</span></div><div><strong>12<span>+</span></strong><span>Projects shipped</span></div><div><strong>3</strong><span>Companies</span></div><div><strong>M.Sc.</strong><span>Computer Science</span></div></div></div>
+<section class="section container" id="about"><div class="section-label"><span>01 / ABOUT</span><span class="label-line"></span></div><div class="about-layout"><div><h2>An engineer’s mindset.<br>A builder’s curiosity.</h2><p class="large-copy">Hi, I’m Shekhar. I build the software that connects people, platforms, and the devices around them.</p><p>I’m a Pune-based developer with 9+ years across desktop and web development. My work brings together C#, ASP.NET Core, WPF, and practical experience with real-time systems.</p><p>At <strong>Senses Electronics</strong>, I work on smart-classroom applications and automated tracking systems. I care about clear architecture, thoughtful collaboration, and software that’s easier to maintain.</p><a class="text-link" href="#experience">A little more about my journey <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><aside class="profile-card"><div class="profile-top"><div class="monogram">SP<span></span></div><div><h3>Shekhar T. Phad</h3><p>Senior .NET &amp; WPF Developer</p></div></div><dl><div><dt><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>Based in</dt><dd>Pune, Maharashtra</dd></div><div><dt><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v14H3zM8 7V3h8v4M3 12c6 4 12 4 18 0m-9 0v4"/></svg>Currently at</dt><dd>Senses Electronics</dd></div><div><dt><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v7c4 4 8 4 12 0v-7m4-2v9"/></svg>Education</dt><dd>M.Sc. Computer Science</dd></div><div><dt><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Email</dt><dd><a href="mailto:vkeyphad@gmail.com">vkeyphad@gmail.com</a></dd></div><div><dt><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H3c0 10 8 18 18 18v-4l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg>Phone</dt><dd><a href="tel:+918668485686">+91 86684 85686</a><br><a href="tel:+919762615066">+91 97626 15066</a></dd></div></dl><div class="profile-status"><i></i>Available for full-time opportunities</div></aside></div></section>
+<section class="section section-tinted" id="projects"><div class="container"><div class="section-label"><span>02 / SELECTED WORK</span><span class="label-line"></span></div><div class="section-heading"><div><h2>Ideas, made real.</h2><p>A selection of applications across education, healthcare,<br class="desktop-break"> finance, and connected devices.</p></div><span class="section-note">DESKTOP TO THE WEB <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div><div class="filter-bar" role="group" aria-label="Filter projects"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All projects <span>9</span></button><button type="button" class="filter" data-filter="desktop" aria-pressed="false">Desktop <span>3</span></button><button type="button" class="filter" data-filter="web" aria-pressed="false">Web <span>6</span></button><button type="button" class="filter" data-filter="ai" aria-pressed="false">Real-time &amp; AI <span>4</span></button></div><p class="sr-only" id="filter-status" role="status" aria-live="polite">Showing all 9 projects</p><div class="project-grid"><article class="project-card" data-category="web ai">
+      <div class="project-art art-0" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">AI Attendance Platform</span></div><div class="project-body"><p class="project-company">Senses Electronics</p><h3>SenseEye</h3><p class="project-description">A real-time facial recognition-based attendance platform. Developed using secure ASP.NET Core RESTful APIs for face logging, AI integration metrics, and a clean web management interface dashboard.</p><ul class="tags" aria-label="Technologies"><li>C# API</li><li>AI Integration</li><li>Razor Pages</li><li>SQL Server</li></ul><button type="button" class="project-open" data-dialog="project-0">Project details <span class="sr-only">for SenseEye</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+<article class="project-card" data-category="desktop ai">
+      <div class="project-art art-1" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">Desktop App</span></div><div class="project-body"><p class="project-company">Senses Electronics</p><h3>Senses Board</h3><p class="project-description">Interactive digital whiteboard for classrooms — drag-and-drop YouTube video embedding with AI-powered auto-transcription, a multi-module canvas, and modular control layers. Built for industrial environments.</p><ul class="tags" aria-label="Technologies"><li>C# WPF</li><li>CefSharp</li><li>WebView2</li><li>YouTube API</li></ul><button type="button" class="project-open" data-dialog="project-1">Project details <span class="sr-only">for Senses Board</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+<article class="project-card" data-category="web ai">
+      <div class="project-art art-2" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">Streaming API</span></div><div class="project-body"><p class="project-company">Senses Electronics</p><h3>Senses Talk</h3><p class="project-description">Real-time classroom broadcasting system with audio/video streaming, file sharing, shared exam timers, and automated message scheduling. Integrated VLC and FFmpeg for media playback and control.</p><ul class="tags" aria-label="Technologies"><li>ASP.NET Core</li><li>SignalR</li><li>VLC</li><li>FFmpeg</li></ul><button type="button" class="project-open" data-dialog="project-2">Project details <span class="sr-only">for Senses Talk</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+<article class="project-card" data-category="web ai">
+      <div class="project-art art-0" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 6-10 6L2 9l10-6Zm-10 12 10 6 10-6M2 12l10 6 10-6"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">Device Analytics</span></div><div class="project-body"><p class="project-company">Senses Electronics</p><h3>Sense Manage</h3><p class="project-description">Centralised web dashboard for real-time panel device monitoring, live scheduling, usage analytics, and Excel report export. Built with SignalR for real-time updates across multiple connected devices.</p><ul class="tags" aria-label="Technologies"><li>ASP.NET Core</li><li>SignalR</li><li>Razor Pages</li><li>EF Core</li></ul><button type="button" class="project-open" data-dialog="project-3">Project details <span class="sr-only">for Sense Manage</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+<article class="project-card" data-category="web">
+      <div class="project-art art-1" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">Security System</span></div><div class="project-body"><p class="project-company">Senses Electronics</p><h3>Licenses</h3><p class="project-description">Internal security system engineered for software product license generation, feature key activation logic, and encrypted administration controls.</p><ul class="tags" aria-label="Technologies"><li>Razor Pages</li><li>Bootstrap</li><li>SQL Server</li><li>Security Logic</li></ul><button type="button" class="project-open" data-dialog="project-4">Project details <span class="sr-only">for Licenses</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+<article class="project-card" data-category="web">
+      <div class="project-art art-2" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">Full Stack Portal</span></div><div class="project-body"><p class="project-company">Selected project</p><h3>Lavica</h3><p class="project-description">Secure mental health portal enabling appointment booking, encrypted patient-professional messaging, and user management. Designed with privacy-first architecture and a clean, accessible interface.</p><ul class="tags" aria-label="Technologies"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li><li>jQuery</li></ul><button type="button" class="project-open" data-dialog="project-5">Project details <span class="sr-only">for Lavica</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+<article class="project-card" data-category="web">
+      <div class="project-art art-0" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6c0 2-16 2-16 0s16-2 16 0Zm-16 0v12c0 3 16 3 16 0V6M4 12c0 3 16 3 16 0"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">Fintech Web</span></div><div class="project-body"><p class="project-company">Selected project</p><h3>Kuiq.de</h3><p class="project-description">Web-based loan management system with automated document processing, multi-step approval workflows, and secure transaction validation. Built for the German financial market with strict compliance requirements.</p><ul class="tags" aria-label="Technologies"><li>ASP.NET Core</li><li>MVC</li><li>SQL Server</li><li>Bootstrap</li></ul><button type="button" class="project-open" data-dialog="project-6">Project details <span class="sr-only">for Kuiq.de</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+<article class="project-card" data-category="desktop">
+      <div class="project-art art-1" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">Desktop Client</span></div><div class="project-body"><p class="project-company">Dev Space IT</p><h3>Daycare</h3><p class="project-description">Childcare management desktop application designed for secure day provider onboarding, parent accounts registration, and integrated tracking workflows.</p><ul class="tags" aria-label="Technologies"><li>C# WPF</li><li>MySQL</li><li>MVVM Pattern</li><li>Desktop UI</li></ul><button type="button" class="project-open" data-dialog="project-7">Project details <span class="sr-only">for Daycare</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+<article class="project-card" data-category="desktop">
+      <div class="project-art art-2" aria-hidden="true"><div class="art-grid"></div><div class="art-glyph"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></div><span class="art-line a"></span><span class="art-line b"></span><span class="art-line c"></span><span class="art-tag">Kiosk App</span></div><div class="project-body"><p class="project-company">Selected project</p><h3>Crypto ATM System</h3><p class="project-description">Hardware kiosk for real-time cryptocurrency transactions (BTC, ETH, LTC) with live pricing API sync, wallet integration, and a touchscreen-optimised Electron.js interface. Built for secure public deployment.</p><ul class="tags" aria-label="Technologies"><li>Electron.js</li><li>Node.js</li><li>CodeIgniter</li><li>MySQL</li></ul><button type="button" class="project-open" data-dialog="project-8">Project details <span class="sr-only">for Crypto ATM System</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article></div></div></section>
+<section class="section container" id="skills"><div class="section-label"><span>03 / EXPERTISE</span><span class="label-line"></span></div><div class="section-heading"><div><h2>The tools behind the work.</h2><p>A practical toolkit, shaped by production experience.</p></div><p class="section-aside">Strong foundations.<br>Always room to learn.</p></div><div class="skills-grid"><article class="skill-card"><div class="skill-title"><span class="skill-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></span><h3>Backend / .NET</h3></div><ul class="skill-tags"><li>ASP.NET Core</li><li>C#</li><li>Web API</li><li>Entity Framework</li><li>SignalR</li><li>Microservices</li><li>Razor Pages</li><li>LINQ</li></ul></article>
+<article class="skill-card"><div class="skill-title"><span class="skill-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></span><h3>Desktop / WPF</h3></div><ul class="skill-tags"><li>WPF</li><li>XAML</li><li>MVVM</li><li>CefSharp</li><li>WebView2</li><li>VLC</li><li>FFmpeg</li><li>Electron.js</li></ul></article>
+<article class="skill-card"><div class="skill-title"><span class="skill-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg></span><h3>Frontend</h3></div><ul class="skill-tags"><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li><li>AJAX</li><li>HTML5</li><li>CSS3</li><li>PHP</li><li>Node.js</li></ul></article>
+<article class="skill-card"><div class="skill-title"><span class="skill-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6c0 2-16 2-16 0s16-2 16 0Zm-16 0v12c0 3 16 3 16 0V6M4 12c0 3 16 3 16 0"/></svg></span><h3>Database</h3></div><ul class="skill-tags"><li>SQL Server</li><li>MySQL</li><li>SQLite</li><li>Schema Design</li><li>Query Optimization</li></ul></article>
+<article class="skill-card"><div class="skill-title"><span class="skill-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 6-10 6L2 9l10-6Zm-10 12 10 6 10-6M2 12l10 6 10-6"/></svg></span><h3>Architecture</h3></div><ul class="skill-tags"><li>Clean Architecture</li><li>SOLID</li><li>Repository Pattern</li><li>MVVM</li><li>Dependency Injection</li></ul></article>
+<article class="skill-card"><div class="skill-title"><span class="skill-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7 3 3m-8 4-6 6m9-16a5 5 0 0 0-6 6L2 16l6 6 6-6a5 5 0 0 0 6-6l-4 2-4-4 2-4Z"/></svg></span><h3>Tools &amp; Integrations</h3></div><ul class="skill-tags"><li>OpenAI</li><li>Git / SVN</li><li>Postman</li><li>Swagger</li><li>Jira</li><li>Redmine</li><li>Agile/Scrum</li></ul></article></div></section>
+<section class="section section-tinted" id="experience"><div class="container"><div class="section-label"><span>04 / THE JOURNEY</span><span class="label-line"></span></div><div class="section-heading"><div><h2>Experience that adds up.</h2><p>From web foundations to connected desktop systems.</p></div><span class="section-note">2017 — PRESENT</span></div><div class="timeline"><article class="experience-item"><div class="experience-date"><span>Dec 2022 – Present</span><span>Pune, India</span></div><div class="experience-content"><div class="experience-heading"><div><p class="company-name">Senses Electronics</p><h3>C# WPF / ASP.NET Core Developer</h3></div><span class="current-badge"><i></i>Current</span></div><ul><li>Designed and developed modern WPF desktop apps using C#, XAML, and MVVM for industrial and educational control systems</li><li>Built and maintained RESTful APIs and backend services using ASP.NET Core, Entity Framework, and SQL Server</li><li>Led the development of SenseEye real-time AI facial recognition attendance module components and dashboards</li><li>Integrated third-party tools — OpenAI transcription, CefSharp, WebView2, YouTube API, VLC, FFmpeg</li><li>Led feature refactoring of legacy WPF components with modern async data handling architecture</li><li>Collaborated with hardware, QA, and cross-functional teams using Agile methodology</li></ul></div></article>
+<article class="experience-item"><div class="experience-date"><span>Apr 2020 – Dec 2022</span><span>Nashik, India</span></div><div class="experience-content"><div class="experience-heading"><div><p class="company-name">Dev Space IT</p><h3>Full Stack Developer</h3></div></div><ul><li>Developed and maintained web and desktop applications across healthcare, finance, and childcare domains</li><li>Built end-to-end user structures across ASP.NET Core, Entity Framework, WPF, PHP, and CodeIgniter</li><li>Implemented responsive, performance-tuned frontend interfaces with JavaScript, jQuery, Bootstrap, and AJAX</li><li>Wrote clean, reusable code following SOLID principles and MVVM/MVC design patterns</li></ul></div></article>
+<article class="experience-item"><div class="experience-date"><span>Aug 2017 – Mar 2020</span><span>Nashik, India</span></div><div class="experience-content"><div class="experience-heading"><div><p class="company-name">Nipeksha Web Solutions Pvt. Ltd.</p><h3>PHP Developer</h3></div></div><ul><li>Built PHP-based web apps including a crypto ATM kiosk, social networks, and real-time portal systems</li><li>Integrated third-party payment gateways, external web services, and responsive REST APIs</li><li>Practised Agile methodology and team version control structures using Git and SVN</li></ul></div></article></div><div class="education-heading"><h3>Built on a solid foundation.</h3><span>EDUCATION</span></div><div class="education-grid"><article class="education-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v7c4 4 8 4 12 0v-7m4-2v9"/></svg><div><p class="eyebrow">June 2019</p><h3>Master of Computer Science (M.Sc.)</h3><p>Savitribai Phule Pune University, Maharashtra</p></div></article>
+<article class="education-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2v7c4 4 8 4 12 0v-7m4-2v9"/></svg><div><p class="eyebrow">June 2016</p><h3>Bachelor of Computer Science (B.Sc.)</h3><p>Savitribai Phule Pune University, Maharashtra</p></div></article></div></div></section>
+<section class="section container contact-section" id="contact"><div class="contact-panel"><div class="contact-orb" aria-hidden="true"></div><p class="availability"><span></span>LET’S BUILD SOMETHING GOOD</p><h2>Your next idea.<br>Our next conversation.</h2><p>Looking for a .NET / WPF developer who cares about the details?<br class="desktop-break"> I’m open to opportunities in Pune, Nashik, and remote teams.</p><div class="contact-email"><a href="mailto:vkeyphad@gmail.com">vkeyphad@gmail.com <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="icon-button copy-email" type="button" aria-label="Copy email address"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h12v12H9zM15 9V3H3v12h6"/></svg></button></div><div class="contact-links"><a href="tel:+918668485686"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H3c0 10 8 18 18 18v-4l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z"/></svg>Let’s call</a><a href="https://linkedin.com/in/shekhar-phad" target="_blank" rel="noopener noreferrer"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v11m0-16v.1M9 20V9h5v2c3-4 6-1 6 2v7m-6-7v7"/></svg>Connect on LinkedIn <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only"> (opens in a new tab)</span></a></div><p class="copy-status" role="status" aria-live="polite"></p></div></section>
+</main>
+<footer class="container footer"><a class="brand" href="#home"><span class="brand-mark">sp<span>.</span></span><span>Shekhar Phad</span></a><p>Built with care. Pune, India.</p><a class="text-link" href="#home">Back to top <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></footer>
+<dialog id="project-0" class="project-dialog" aria-labelledby="title-0"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z"/></svg></div><p class="project-company">AI Attendance Platform</p><h2 id="title-0">SenseEye</h2><p class="dialog-company">Senses Electronics · AI Attendance Tracking</p><p class="dialog-description">A real-time facial recognition-based attendance platform. Developed using secure ASP.NET Core RESTful APIs for face logging, AI integration metrics, and a clean web management interface dashboard.</p><h3>Technology stack</h3><ul class="tags"><li>C# API</li><li>AI Integration</li><li>Razor Pages</li><li>SQL Server</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about SenseEye">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
+<dialog id="project-1" class="project-dialog" aria-labelledby="title-1"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></div><p class="project-company">Desktop App</p><h2 id="title-1">Senses Board</h2><p class="dialog-company">Senses Electronics · Smart Classroom Platform</p><p class="dialog-description">Interactive digital whiteboard for classrooms — drag-and-drop YouTube video embedding with AI-powered auto-transcription, a multi-module canvas, and modular control layers. Built for industrial environments.</p><h3>Technology stack</h3><ul class="tags"><li>C# WPF</li><li>CefSharp</li><li>WebView2</li><li>YouTube API</li><li>OpenAI</li><li>MVVM</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about Senses Board">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
+<dialog id="project-2" class="project-dialog" aria-labelledby="title-2"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg></div><p class="project-company">Streaming API</p><h2 id="title-2">Senses Talk</h2><p class="dialog-company">Senses Electronics · Classroom Communication Tool</p><p class="dialog-description">Real-time classroom broadcasting system with audio/video streaming, file sharing, shared exam timers, and automated message scheduling. Integrated VLC and FFmpeg for media playback and control.</p><h3>Technology stack</h3><ul class="tags"><li>ASP.NET Core</li><li>SignalR</li><li>VLC</li><li>FFmpeg</li><li>Nginx</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about Senses Talk">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
+<dialog id="project-3" class="project-dialog" aria-labelledby="title-3"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 6-10 6L2 9l10-6Zm-10 12 10 6 10-6M2 12l10 6 10-6"/></svg></div><p class="project-company">Device Analytics</p><h2 id="title-3">Sense Manage</h2><p class="dialog-company">Senses Electronics · Panel Control &amp; Reporting</p><p class="dialog-description">Centralised web dashboard for real-time panel device monitoring, live scheduling, usage analytics, and Excel report export. Built with SignalR for real-time updates across multiple connected devices.</p><h3>Technology stack</h3><ul class="tags"><li>ASP.NET Core</li><li>SignalR</li><li>Razor Pages</li><li>EF Core</li><li>SQL Server</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about Sense Manage">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
+<dialog id="project-4" class="project-dialog" aria-labelledby="title-4"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></div><p class="project-company">Security System</p><h2 id="title-4">Licenses</h2><p class="dialog-company">Senses Electronics · License Management</p><p class="dialog-description">Internal security system engineered for software product license generation, feature key activation logic, and encrypted administration controls.</p><h3>Technology stack</h3><ul class="tags"><li>Razor Pages</li><li>Bootstrap</li><li>SQL Server</li><li>Security Logic</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about Licenses">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
+<dialog id="project-5" class="project-dialog" aria-labelledby="title-5"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 5 4 13 0 18-4-5-4-13 0-18Z"/></svg></div><p class="project-company">Full Stack Portal</p><h2 id="title-5">Lavica</h2><p class="dialog-company">Mental Health Platform</p><p class="dialog-description">Secure mental health portal enabling appointment booking, encrypted patient-professional messaging, and user management. Designed with privacy-first architecture and a clean, accessible interface.</p><h3>Technology stack</h3><ul class="tags"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQL Server</li><li>jQuery</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about Lavica">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
+<dialog id="project-6" class="project-dialog" aria-labelledby="title-6"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6c0 2-16 2-16 0s16-2 16 0Zm-16 0v12c0 3 16 3 16 0V6M4 12c0 3 16 3 16 0"/></svg></div><p class="project-company">Fintech Web</p><h2 id="title-6">Kuiq.de</h2><p class="dialog-company">Loan Processing Portal · Germany</p><p class="dialog-description">Web-based loan management system with automated document processing, multi-step approval workflows, and secure transaction validation. Built for the German financial market with strict compliance requirements.</p><h3>Technology stack</h3><ul class="tags"><li>ASP.NET Core</li><li>MVC</li><li>SQL Server</li><li>Bootstrap</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about Kuiq.de">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
+<dialog id="project-7" class="project-dialog" aria-labelledby="title-7"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4"/></svg></div><p class="project-company">Desktop Client</p><h2 id="title-7">Daycare</h2><p class="dialog-company">Dev Space IT · Care Administration</p><p class="dialog-description">Childcare management desktop application designed for secure day provider onboarding, parent accounts registration, and integrated tracking workflows.</p><h3>Technology stack</h3><ul class="tags"><li>C# WPF</li><li>MySQL</li><li>MVVM Pattern</li><li>Desktop UI</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about Daycare">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
+<dialog id="project-8" class="project-dialog" aria-labelledby="title-8"><div class="dialog-top"><span class="eyebrow">PROJECT OVERVIEW</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="dialog-mark"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg></div><p class="project-company">Kiosk App</p><h2 id="title-8">Crypto ATM System</h2><p class="dialog-company">Kiosk Application</p><p class="dialog-description">Hardware kiosk for real-time cryptocurrency transactions (BTC, ETH, LTC) with live pricing API sync, wallet integration, and a touchscreen-optimised Electron.js interface. Built for secure public deployment.</p><h3>Technology stack</h3><ul class="tags"><li>Electron.js</li><li>Node.js</li><li>CodeIgniter</li><li>MySQL</li></ul><div class="dialog-footer"><p>Interested in the work behind this project?</p><a class="text-link" href="mailto:vkeyphad@gmail.com?subject=Let us talk about Crypto ATM System">Let’s talk <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></dialog>
 <script>
-/* ── PARTICLE CANVAS ── */
-const canvas = document.getElementById('canvas-bg');
-const ctx = canvas.getContext('2d');
-let W, H, particles = [];
-
-function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
-
-class Particle {
-  constructor() { this.reset(); }
-  reset() {
-    this.x = Math.random() * W;
-    this.y = Math.random() * H;
-    this.size = Math.random() * 1.5 + 0.3;
-    this.vx = (Math.random() - 0.5) * 0.3;
-    this.vy = (Math.random() - 0.5) * 0.3;
-    this.alpha = Math.random() * 0.5 + 0.1;
-    this.color = Math.random() > 0.5 ? '124,111,255' : '0,229,204';
+(() => {
+  'use strict';
+  const body = document.body;
+  const themeButton = document.querySelector('.theme-toggle');
+  function setTheme(light) {
+    body.classList.toggle('light', light);
+    themeButton.setAttribute('aria-pressed', String(light));
+    themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    document.querySelector('meta[name="theme-color"]').content = light ? '#faf9fc' : '#101014';
   }
-  update() {
-    this.x += this.vx; this.y += this.vy;
-    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
-  }
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${this.color},${this.alpha})`;
-    ctx.fill();
-  }
-}
-
-for (let i = 0; i < 120; i++) particles.push(new Particle());
-
-function drawLines() {
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx*dx + dy*dy);
-      if (dist < 120) {
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = `rgba(124,111,255,${0.06 * (1 - dist/120)})`;
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-      }
-    }
-  }
-}
-
-function animate() {
-  ctx.clearRect(0, 0, W, H);
-  particles.forEach(p => { p.update(); p.draw(); });
-  drawLines();
-  requestAnimationFrame(animate);
-}
-animate();
-
-/* ── TYPEWRITER ── */
-const lines = [
-  'Senior .NET & WPF Developer',
-  'C# · MVVM · Clean Architecture',
-  'Real-time systems with SignalR',
-  'Building AI & Streaming Solutions',
-  '9+ Years Corporate Development Experience'
-];
-let li = 0, ci = 0, del = false;
-const tw = document.getElementById('typewriter');
-function type() {
-  const line = lines[li];
-  if (!del) {
-    ci++;
-    tw.textContent = line.slice(0, ci);
-    if (ci === line.length) { del = true; setTimeout(type, 1800); return; }
-    setTimeout(type, 60);
-  } else {
-    ci--;
-    tw.textContent = line.slice(0, ci);
-    if (ci === 0) { del = false; li = (li+1) % lines.length; setTimeout(type, 400); return; }
-    setTimeout(type, 30);
-  }
-}
-setTimeout(type, 1000);
-
-/* ── SCROLL REVEAL ── */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  try { setTheme(localStorage.getItem('shekhar-theme') === 'light'); } catch (_) {}
+  themeButton.addEventListener('click', () => {
+    const light = !body.classList.contains('light');
+    setTheme(light);
+    try { localStorage.setItem('shekhar-theme', light ? 'light' : 'dark'); } catch (_) {}
   });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
-/* ── NAV SCROLL ── */
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-});
+  const menu = document.querySelector('.menu-toggle');
+  const navigation = document.querySelector('#navigation');
+  function closeMenu(returnFocus = false) {
+    navigation.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Open navigation');
+    if (returnFocus) menu.focus();
+  }
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    navigation.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+  navigation.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu()));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && navigation.classList.contains('open')) closeMenu(true); });
+  document.addEventListener('click', e => { if (!e.target.closest('.nav')) closeMenu(); });
+  const desktop = matchMedia('(min-width: 621px)');
+  desktop.addEventListener('change', e => { if (e.matches) closeMenu(); });
+
+  const cards = [...document.querySelectorAll('.project-card')];
+  const filters = [...document.querySelectorAll('.filter')];
+  filters.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filters.forEach(b => {
+      const selected = b === button;
+      b.classList.toggle('active', selected);
+      b.setAttribute('aria-pressed', String(selected));
+    });
+    let count = 0;
+    cards.forEach(card => {
+      const visible = filter === 'all' || card.dataset.category.split(' ').includes(filter);
+      card.hidden = !visible;
+      if (visible) count++;
+    });
+    document.querySelector('#filter-status').textContent = `Showing ${count} projects: ${button.textContent.replace(/\d/g, '').trim()}`;
+  }));
+
+  document.querySelectorAll('[data-dialog]').forEach(button => {
+    button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal());
+  });
+  document.querySelectorAll('.project-dialog').forEach(dialog => {
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    });
+  });
+
+  const copyButton = document.querySelector('.copy-email');
+  const copyStatus = document.querySelector('.copy-status');
+  let clearStatus;
+  copyButton.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText('vkeyphad@gmail.com');
+      } else {
+        const field = document.createElement('textarea');
+        field.value = 'vkeyphad@gmail.com';
+        field.style.cssText = 'position:fixed;left:-9999px;top:0';
+        field.setAttribute('aria-hidden', 'true');
+        document.body.append(field);
+        field.select();
+        let success;
+        try { success = document.execCommand('copy'); } finally { field.remove(); copyButton.focus(); }
+        if (!success) throw new Error('Clipboard unavailable');
+      }
+      copyStatus.textContent = 'Email address copied.';
+    } catch (_) {
+      copyStatus.textContent = 'Please copy: vkeyphad@gmail.com';
+    }
+    clearTimeout(clearStatus);
+    clearStatus = setTimeout(() => { copyStatus.textContent = ''; }, 5000);
+  });
+
+  const navLinks = [...navigation.querySelectorAll('a')];
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.hash === '#' + entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+    document.querySelectorAll('main section[id]').forEach(section => observer.observe(section));
+  }
+})();
 </script>
-</body>
-</html>
+</body></html>
